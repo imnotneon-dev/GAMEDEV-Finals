@@ -1,134 +1,186 @@
 ﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
 
 public class WaveSpawner : MonoBehaviour
 {
-    [Header("7 Pathogen Prefabs")]
-    public GameObject pipPrefab;          // Rhinovirus
-    public GameObject zipPrefab;          // Bacteriophage
-    public GameObject bombPrefab;         // InfluenzaStriker
-    public GameObject glitchPrefab;       // MutantStrain
-    public GameObject gooPodPrefab;       // BiofilmPlaque
-    public GameObject mitoPrefab;         // BacillusSplitter
-    public GameObject omgBossPrefab;     // OmegaPathogen
+    public static WaveSpawner Instance { get; private set; }
 
-    [Header("Spawn Ring Settings")]
-    public float spawnRadius = 9.2f;
-    public float spawnHeightY = 0.65f;
-    public float timeBetweenWaves = 4.0f;
+    [Header("Drag Your 7 Virus Prefabs Here Once")]
+    public GameObject pipPrefab;
+    public GameObject zipPrefab;
+    public GameObject bombPrefab;
+    public GameObject glitchPrefab;
+    public GameObject gooPodPrefab;
+    public GameObject mitoPrefab;
+    public GameObject omgBossPrefab;
 
-    [Header("Optional HUD")]
-    public TMP_Text waveHudText;
+    [Header("Endless Difficulty Scaling")]
+    public int baseEnemyCount = 6;
+    public float enemiesAddedPerWave = 2.2f;
+    public float baseSpawnInterval = 1.25f;
+    public float intervalReductionPerWave = 0.045f;
+    public float minSpawnInterval = 0.32f;
+    public int bossWaveInterval = 5;
 
-    private int currentWave = 0;
-    private bool isSpawningWave = false;
+    [Header("Arena Spawn Settings")]
+    public float spawnRadius = 7.5f;
+    public float spawnHeightY = 1.0f;
+    public float timeBetweenWaves = 2.8f;
+
+    public int CurrentWave { get; private set; }
+    public int WavesCleared { get; private set; }
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void Start()
     {
-        StartCoroutine(RunWaveLoop());
+        if (GetPoolForWave(1).Count == 0)
+        {
+            Debug.LogWarning("[WaveSpawner] Assign your virus prefabs in the Inspector so endless waves can start!", this);
+            return;
+        }
+
+        StartCoroutine(RunEndlessWavesRoutine());
     }
 
-    private IEnumerator RunWaveLoop()
+    private IEnumerator RunEndlessWavesRoutine()
     {
-        yield return new WaitForSeconds(1.5f);
+        CurrentWave = 0;
+        WavesCleared = 0;
 
         while (CellInfectionDomination.Instance == null || !CellInfectionDomination.Instance.IsGameEnded)
         {
-            currentWave++;
-            if (waveHudText != null)
-                waveHudText.text = currentWave >= 5 ? $"WAVE {currentWave} - BOSS!" : $"WAVE {currentWave}";
+            CurrentWave++;
+            bool isBossWave = bossWaveInterval > 0 && (CurrentWave % bossWaveInterval == 0);
 
-            isSpawningWave = true;
-            yield return StartCoroutine(SpawnWaveContent(currentWave));
-            isSpawningWave = false;
+            if (ArenaUIToolkitHUD.Instance != null)
+                ArenaUIToolkitHUD.Instance.SetWave(CurrentWave, isBossWave);
 
-            // Wait until active pathogens are cleared or under 2 stragglers
-            while (CountActivePathogens() > 1)
+            yield return StartCoroutine(SpawnEndlessWaveRoutine(CurrentWave, isBossWave));
+
+            while (HasActivePathogens())
             {
                 if (CellInfectionDomination.Instance != null && CellInfectionDomination.Instance.IsGameEnded)
                     yield break;
-                yield return new WaitForSeconds(0.5f);
+
+                yield return new WaitForSeconds(0.35f);
+            }
+
+            WavesCleared = CurrentWave;
+
+            // Award ATP Upgrade Points after clearing a wave (+2 on boss waves)
+            if (SkillUpgradeManager.Instance != null)
+            {
+                int reward = isBossWave ? 2 : 1;
+                SkillUpgradeManager.Instance.AddUpgradePoints(reward);
             }
 
             yield return new WaitForSeconds(timeBetweenWaves);
         }
     }
 
-    private IEnumerator SpawnWaveContent(int wave)
+    private IEnumerator SpawnEndlessWaveRoutine(int waveNumber, bool isBossWave)
     {
-        switch (wave)
+        float interval = Mathf.Max(minSpawnInterval, baseSpawnInterval - (waveNumber - 1) * intervalReductionPerWave);
+
+        if (isBossWave && omgBossPrefab != null)
         {
-            case 1:
-                // Starter swarm of Pips
-                yield return SpawnBatch(pipPrefab, 6, 0.7f);
-                break;
-
-            case 2:
-                // Fast Zips + heavy B.O.M.B. knockbackers
-                yield return SpawnBatch(pipPrefab, 4, 0.5f);
-                yield return SpawnBatch(zipPrefab, 4, 0.6f);
-                yield return SpawnBatch(bombPrefab, 2, 1.0f);
-                break;
-
-            case 3:
-                // Teleporting G.L.I.T.C.H. + Goo-Pod spawners
-                yield return SpawnBatch(gooPodPrefab, 2, 1.2f);
-                yield return SpawnBatch(glitchPrefab, 3, 0.8f);
-                yield return SpawnBatch(zipPrefab, 4, 0.5f);
-                break;
-
-            case 4:
-                // Splitting M.I.T.O. capsules + mixed pressure
-                yield return SpawnBatch(mitoPrefab, 2, 1.2f);
-                yield return SpawnBatch(bombPrefab, 2, 0.8f);
-                yield return SpawnBatch(glitchPrefab, 3, 0.7f);
-                yield return SpawnBatch(gooPodPrefab, 1, 1.0f);
-                break;
-
-            default:
-                // Wave 5+: O.M.G. Boss + escorts
-                SpawnSingle(omgBossPrefab, 0f);
-                yield return SpawnBatch(pipPrefab, 4, 0.6f);
-                yield return SpawnBatch(zipPrefab, 3, 0.6f);
-                if (wave > 5)
-                    yield return SpawnBatch(mitoPrefab, 1, 1.0f);
-                break;
+            // Boss count scales very slowly: 1 boss on Wave 5 & 10, 2 bosses on Wave 15+, etc.
+            int bossCount = 1 + Mathf.FloorToInt((waveNumber - 1) / 10f);
+            for (int b = 0; b < bossCount; b++)
+            {
+                SpawnAtRing(omgBossPrefab);
+                yield return new WaitForSeconds(0.6f);
+            }
         }
-    }
 
-    private IEnumerator SpawnBatch(GameObject prefab, int count, float delay)
-    {
-        if (prefab == null) yield break;
+        List<GameObject> pool = GetPoolForWave(waveNumber);
+        if (pool.Count == 0) yield break;
 
-        for (int i = 0; i < count; i++)
+        int totalEnemies = Mathf.RoundToInt(baseEnemyCount + (waveNumber - 1) * enemiesAddedPerWave);
+        if (isBossWave)
+            totalEnemies = Mathf.Max(4, Mathf.RoundToInt(totalEnemies * 0.55f)); // Escort swarm during boss wave
+
+        for (int i = 0; i < totalEnemies; i++)
         {
             if (CellInfectionDomination.Instance != null && CellInfectionDomination.Instance.IsGameEnded)
                 yield break;
 
-            SpawnSingle(prefab, spawnRadius);
-            yield return new WaitForSeconds(delay);
+            GameObject prefab = pool[Random.Range(0, pool.Count)];
+            SpawnAtRing(prefab);
+
+            yield return new WaitForSeconds(interval);
         }
     }
 
-    private void SpawnSingle(GameObject prefab, float radius)
+    private List<GameObject> GetPoolForWave(int waveNumber)
+    {
+        List<GameObject> pool = new List<GameObject>();
+
+        // Wave 1+: Swarm basics
+        AddIfValid(pool, pipPrefab);
+        AddIfValid(pool, zipPrefab);
+
+        // Wave 2+: Explosive pressure
+        if (waveNumber >= 2)
+            AddIfValid(pool, bombPrefab);
+
+        // Wave 3+: Disruptors & Hazards
+        if (waveNumber >= 3)
+        {
+            AddIfValid(pool, glitchPrefab);
+            AddIfValid(pool, gooPodPrefab);
+        }
+
+        // Wave 4+: Splitters
+        if (waveNumber >= 4)
+            AddIfValid(pool, mitoPrefab);
+
+        // Wave 7+: Weight tougher enemies slightly higher as waves escalate
+        if (waveNumber >= 7)
+        {
+            AddIfValid(pool, glitchPrefab);
+            AddIfValid(pool, mitoPrefab);
+        }
+
+        if (waveNumber >= 12)
+        {
+            AddIfValid(pool, bombPrefab);
+            AddIfValid(pool, gooPodPrefab);
+            AddIfValid(pool, mitoPrefab);
+        }
+
+        return pool;
+    }
+
+    private void AddIfValid(List<GameObject> list, GameObject prefab)
+    {
+        if (prefab != null)
+            list.Add(prefab);
+    }
+
+    private void SpawnAtRing(GameObject prefab)
     {
         if (prefab == null) return;
 
-        Vector2 ringPos = radius > 0f ? Random.insideUnitCircle.normalized * radius : Vector2.zero;
-        Vector3 pos = new Vector3(ringPos.x, spawnHeightY, ringPos.y);
-        Instantiate(prefab, pos, Quaternion.identity);
+        float angle = Random.Range(0f, Mathf.PI * 2f);
+        float dist = Random.Range(spawnRadius * 0.65f, spawnRadius);
+        Vector3 spawnPos = new Vector3(Mathf.Cos(angle) * dist, spawnHeightY, Mathf.Sin(angle) * dist);
+        Instantiate(prefab, spawnPos, Quaternion.identity);
     }
 
-    private int CountActivePathogens()
+    private bool HasActivePathogens()
     {
-        if (isSpawningWave) return 99;
         PathogenController[] active = FindObjectsByType<PathogenController>();
-        int count = 0;
         for (int i = 0; i < active.Length; i++)
         {
-            if (!active[i].IsEliminated) count++;
+            if (active[i] != null && !active[i].IsEliminated)
+                return true;
         }
-        return count;
+        return false;
     }
 }

@@ -394,6 +394,8 @@ GameObject:
   - component: {fileID: 493478499}
   - component: {fileID: 493478501}
   - component: {fileID: 493478500}
+  - component: {fileID: 493478503}
+  - component: {fileID: 493478502}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -428,17 +430,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fb279e7718418d4ba9762f6b6299fdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
-  pipPrefab: {fileID: 3290728734211210207, guid: 1f81619ad17f3fd4c9d167dfb19cf680, type: 3}
-  zipPrefab: {fileID: 5547587192072736341, guid: dbce118be150e744ea05bb8f33c1a8cd, type: 3}
-  bombPrefab: {fileID: 5860310336597352169, guid: dfebba73fff6d664391cacea392783c4, type: 3}
-  glitchPrefab: {fileID: 4543802951950733368, guid: 9418fe65f1ed1294f9d2e84306c2457b, type: 3}
-  gooPodPrefab: {fileID: 1482773623529357643, guid: c8ffdc34cac14ec458850e8623db772f, type: 3}
-  mitoPrefab: {fileID: 4465858522827880504, guid: 9ec44788748ae5c4791d2c012112022e, type: 3}
-  omgBossPrefab: {fileID: 7481907099853024000, guid: 3bf5c04bd85bd144e87cd9ff60f08b88, type: 3}
+  waves:
+  - waveName: EZ
+    enemyPrefabs:
+    - {fileID: 3290728734211210207, guid: 1f81619ad17f3fd4c9d167dfb19cf680, type: 3}
+    enemyCount: 5
+    spawnInterval: 4
   spawnRadius: 6
   spawnHeightY: 4
   timeBetweenWaves: 4
-  waveHudText: {fileID: 0}
 --- !u!114 &493478501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,18 +451,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daaac1cf3c6e7a94f87fa20a31e5a232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellInfectionDomination
-  safeMembraneDisc: {fileID: 1545411752}
-  maxDiscDiameter: 25
-  infectionPercent: 0
-  infectionThresholdWeight: 5
-  baseCreepPerSecond: 3.5
-  extraCreepPerWeight: 0.6
+  maxInfection: 100
+  currentInfection: 0
+  infectionPerWeightPerSecond: 0.65
   cleansePerElimination: 8
-  cellShockCleanse: 40
-  infectionText: {fileID: 0}
-  activeCountText: {fileID: 0}
-  gameOverPanel: {fileID: 0}
-  gameOverTitleText: {fileID: 0}
+--- !u!114 &493478502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493478498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2cb7f6315b2b34f8b83f394af5e07a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaUIToolkitHUD
+--- !u!114 &493478503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493478498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 871fca0ec23dda149840a0ea32c9bd65, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: e5fd63b5bc0bfd047aca50cac6e29a06, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
 --- !u!1 &586609617
 GameObject:
   m_ObjectHideFlags: 0
@@ -1109,9 +1136,7 @@ MonoBehaviour:
   normalSpinSpeed: 1000
   normalBumpKnockback: 12
   maxArenaRadius: 8.4
-  tornadoDuration: 0.8
   tornadoSpinSpeed: 1200
-  hopHeight: 1.1
   hopSlamRadius: 3.5
   hopSlamForce: 15
   spaceCooldown: 4

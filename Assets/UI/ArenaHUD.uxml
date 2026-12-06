@@ -1,0 +1,134 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="ArenaHUD.uss" />
+
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
+
+        <!-- TOP BAR: Cellular Infection Telemetry (Left) & Endless Wave Telemetry (Right) -->
+        <ui:VisualElement name="top-row" class="top-row" picking-mode="Ignore">
+
+            <!-- Left: Membrane Infection Bar -->
+            <ui:VisualElement name="infection-panel" class="infection-panel" picking-mode="Ignore">
+                <ui:VisualElement class="panel-header-row" picking-mode="Ignore">
+                    <ui:Label text="MEMBRANE INFECTION LOAD" class="telemetry-kicker" picking-mode="Ignore" />
+                    <ui:Label name="infection-percent" text="0%" class="infection-percent" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="infection-track" class="infection-track" picking-mode="Ignore">
+                    <ui:VisualElement name="infection-fill" class="infection-fill" picking-mode="Ignore" />
+                    <ui:VisualElement class="membrane-grid-overlay" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Right: Wave & ATP Upgrade Counter -->
+            <ui:VisualElement name="wave-panel" class="wave-panel" picking-mode="Ignore">
+                <ui:Label name="wave-subtitle" text="ENDLESS BIO-PROTOCOL" class="wave-subtitle" picking-mode="Ignore" />
+                <ui:Label name="wave-label" text="WAVE 01" class="wave-label" picking-mode="Ignore" />
+                <ui:VisualElement name="atp-badge" class="atp-badge" picking-mode="Ignore">
+                    <ui:Label name="atp-label" text="ATP UPGRADES: 0" class="atp-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- RIGHT SIDE: Separate Valorant-Style Bio-Skill Cards -->
+        <ui:VisualElement name="right-skills-column" class="right-skills-column" picking-mode="Ignore">
+
+            <!-- [C] ENGULF -->
+            <ui:VisualElement name="skill-card-c" class="skill-card" picking-mode="Ignore">
+                <ui:VisualElement name="fill-c" class="skill-fill skill-fill--ready" picking-mode="Ignore" />
+                <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
+                    <ui:VisualElement class="keycap-badge" picking-mode="Ignore">
+                        <ui:Label text="C" class="keycap-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="skill-meta" picking-mode="Ignore">
+                        <ui:Label text="ENGULF" class="skill-name" picking-mode="Ignore" />
+                        <ui:Label name="status-c" text="READY  //  7.0s" class="skill-status" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="upgrade-btn-c" text="+" class="upgrade-btn" />
+                </ui:VisualElement>
+                <ui:VisualElement name="pips-c" class="pip-row" picking-mode="Ignore">
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- [Q] BLINK+BOOST -->
+            <ui:VisualElement name="skill-card-q" class="skill-card" picking-mode="Ignore">
+                <ui:VisualElement name="fill-q" class="skill-fill skill-fill--ready" picking-mode="Ignore" />
+                <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
+                    <ui:VisualElement class="keycap-badge" picking-mode="Ignore">
+                        <ui:Label text="Q" class="keycap-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="skill-meta" picking-mode="Ignore">
+                        <ui:Label text="BLINK + BOOST" class="skill-name" picking-mode="Ignore" />
+                        <ui:Label name="status-q" text="READY  //  6.0s" class="skill-status" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="upgrade-btn-q" text="+" class="upgrade-btn" />
+                </ui:VisualElement>
+                <ui:VisualElement name="pips-q" class="pip-row" picking-mode="Ignore">
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- [E] BIO-TECH -->
+            <ui:VisualElement name="skill-card-e" class="skill-card" picking-mode="Ignore">
+                <ui:VisualElement name="fill-e" class="skill-fill skill-fill--ready" picking-mode="Ignore" />
+                <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
+                    <ui:VisualElement class="keycap-badge" picking-mode="Ignore">
+                        <ui:Label text="E" class="keycap-text" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="skill-meta" picking-mode="Ignore">
+                        <ui:Label text="BIO-TECH" class="skill-name" picking-mode="Ignore" />
+                        <ui:Label name="status-e" text="READY  //  12.0s" class="skill-status" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="upgrade-btn-e" text="+" class="upgrade-btn" />
+                </ui:VisualElement>
+                <ui:VisualElement name="pips-e" class="pip-row" picking-mode="Ignore">
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- [X] ULT -->
+            <ui:VisualElement name="skill-card-x" class="skill-card skill-card--ult" picking-mode="Ignore">
+                <ui:VisualElement name="fill-x" class="skill-fill skill-fill--ult" picking-mode="Ignore" />
+                <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
+                    <ui:VisualElement class="keycap-badge keycap-badge--ult" picking-mode="Ignore">
+                        <ui:Label text="X" class="keycap-text keycap-text--ult" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="skill-meta" picking-mode="Ignore">
+                        <ui:Label text="ULTIMATE" class="skill-name skill-name--ult" picking-mode="Ignore" />
+                        <ui:Label name="status-x" text="0 / 20 KILLS" class="skill-status" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Button name="upgrade-btn-x" text="+" class="upgrade-btn" />
+                </ui:VisualElement>
+                <ui:VisualElement name="pips-x" class="pip-row" picking-mode="Ignore">
+                    <ui:VisualElement class="pip pip--ult" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip pip--ult" picking-mode="Ignore" />
+                    <ui:VisualElement class="pip pip--ult" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- END GAME OVERLAY -->
+        <ui:VisualElement name="endgame-overlay" class="endgame-overlay hidden">
+            <ui:VisualElement class="endgame-card">
+                <ui:Label text="CELLULAR BREACH DETECTED" class="endgame-kicker" />
+                <ui:Label name="endgame-title" text="MEMBRANE COLLAPSED" class="endgame-title" />
+                <ui:Label name="endgame-stats" text="WAVE REACHED: 01   |   BEST: 01" class="endgame-stats" />
+                <ui:Button name="restart-button" text="REDEPLOY CELL" class="restart-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,132 +1,155 @@
 using UnityEngine;
-using TMPro;
-using UnityEngine.SceneManagement;
 
 public class CellInfectionDomination : MonoBehaviour
 {
     public static CellInfectionDomination Instance { get; private set; }
 
-    [Header("Arena Visuals")]
-    [Tooltip("Drag your top SafeMembraneDisc cylinder here.")]
-    public Transform safeMembraneDisc;
-    public float maxDiscDiameter = 25f;
+    private const string BestWaveKey = "ENDLESS_BEST_WAVE";
 
-    [Header("Infection Settings")]
-    [Range(0f, 100f)] public float infectionPercent = 0f;
-    public int infectionThresholdWeight = 5;
-    public float baseCreepPerSecond = 3.5f;
-    public float extraCreepPerWeight = 0.6f;
+    [Header("Infection Meter Settings")]
+    public float maxInfection = 100f;
+    public float currentInfection = 0f;
+    public float infectionPerWeightPerSecond = 0.65f;
+    public float wavePressureBonusPerWave = 0.03f; // +3% infection pressure per wave
+    public float cleansePerElimination = 4.0f;
 
-    [Header("Cleanse Rewards")]
-    public float cleansePerElimination = 8f;
-    public float cellShockCleanse = 40f;
+    [Header("Two-Cylinder Arena Setup")]
+    [Tooltip("The playable top cylinder that shrinks as infection rises.")]
+    public Transform mainPlatformCylinder;
 
-    [Header("Optional HUD References")]
-    public TMP_Text infectionText;
-    public TMP_Text activeCountText;
-    public GameObject gameOverPanel;
-    public TMP_Text gameOverTitleText;
+    [Tooltip("The static full-size cylinder underneath showing 100% original arena size.")]
+    public Transform infectionIndicatorCylinder;
 
-    public int CurrentViralWeight { get; private set; }
+    [Range(0.02f, 0.5f)]
+    public float minScaleMultiplier = 0.08f; // Main platform shrinks down to 8% right before 100% infection
+    public float scaleLerpSpeed = 6f;
+
     public bool IsGameEnded { get; private set; }
+    public float CurrentArenaScaleMultiplier { get; private set; } = 1f;
 
-    private float discYScale = 0.2f;
+    private Vector3 initialMainScale;
+    private Vector3 initialIndicatorScale;
+    private bool hasMainPlatform;
+    private bool hasIndicator;
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
         Instance = this;
+    }
 
-        if (safeMembraneDisc != null)
-            discYScale = safeMembraneDisc.localScale.y;
+    private void Start()
+    {
+        if (mainPlatformCylinder != null)
+        {
+            initialMainScale = mainPlatformCylinder.localScale;
+            hasMainPlatform = true;
+        }
+        else
+        {
+            Debug.LogWarning("[CellInfectionDomination] Drag your Main Platform cylinder into 'Main Platform Cylinder' in the Inspector!", this);
+        }
 
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(false);
+        if (infectionIndicatorCylinder != null)
+        {
+            initialIndicatorScale = infectionIndicatorCylinder.localScale;
+            hasIndicator = true;
+
+            // Ensure the static indicator cylinder never blocks viruses from falling off the shrinking main platform
+            Collider indicatorCol = infectionIndicatorCylinder.GetComponent<Collider>();
+            if (indicatorCol != null)
+                indicatorCol.enabled = false;
+        }
+
+        UpdateArenaCylinders(instant: true);
     }
 
     private void Update()
     {
-        if (IsGameEnded)
-        {
-            if (Input.GetKeyDown(KeyCode.R))
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            return;
-        }
+        if (IsGameEnded) return;
 
-        UpdateViralWeightAndCreep();
-        UpdateMembraneVisual();
-        UpdateHUD();
-    }
-
-    private void UpdateViralWeightAndCreep()
-    {
         PathogenController[] pathogens = FindObjectsByType<PathogenController>();
         int totalWeight = 0;
-
         for (int i = 0; i < pathogens.Length; i++)
         {
-            if (!pathogens[i].IsEliminated)
-                totalWeight += pathogens[i].infectionWeight;
+            if (pathogens[i] != null && !pathogens[i].IsEliminated)
+            {
+                totalWeight += Mathf.Max(1, pathogens[i].infectionWeight);
+            }
         }
 
-        CurrentViralWeight = totalWeight;
-
-        // Infection only creeps inward when 5 or more viral weight is active
-        if (CurrentViralWeight >= infectionThresholdWeight)
+        if (totalWeight > 0)
         {
-            int overflow = CurrentViralWeight - infectionThresholdWeight;
-            float creepRate = baseCreepPerSecond + (overflow * extraCreepPerWeight);
-            infectionPercent = Mathf.Clamp(infectionPercent + creepRate * Time.deltaTime, 0f, 100f);
+            int wave = WaveSpawner.Instance != null ? Mathf.Max(1, WaveSpawner.Instance.CurrentWave) : 1;
+            float waveMultiplier = 1f + (wave - 1) * wavePressureBonusPerWave;
+            currentInfection = Mathf.Min(
+                maxInfection,
+                currentInfection + totalWeight * infectionPerWeightPerSecond * waveMultiplier * Time.deltaTime
+            );
+        }
 
-            if (infectionPercent >= 100f)
-                EndGame(false);
+        UpdateArenaCylinders(instant: false);
+
+        if (ArenaUIToolkitHUD.Instance != null)
+        {
+            ArenaUIToolkitHUD.Instance.SetInfection(currentInfection, maxInfection);
+        }
+
+        if (currentInfection >= maxInfection)
+        {
+            TriggerGameOver();
         }
     }
 
-    private void UpdateMembraneVisual()
+    private void UpdateArenaCylinders(bool instant)
     {
-        if (safeMembraneDisc == null) return;
+        float infectionRatio = Mathf.Clamp01(currentInfection / Mathf.Max(1f, maxInfection));
+        CurrentArenaScaleMultiplier = Mathf.Lerp(1f, minScaleMultiplier, infectionRatio);
 
-        float safeRatio = 1f - (infectionPercent / 100f);
-        float currentDiameter = maxDiscDiameter * safeRatio;
-        safeMembraneDisc.localScale = new Vector3(currentDiameter, discYScale, currentDiameter);
+        // 1. Only the playable Main Platform shrinks and expands
+        if (hasMainPlatform && mainPlatformCylinder != null)
+        {
+            Vector3 targetScale = new Vector3(
+                initialMainScale.x * CurrentArenaScaleMultiplier,
+                initialMainScale.y,
+                initialMainScale.z * CurrentArenaScaleMultiplier
+            );
+
+            mainPlatformCylinder.localScale = instant
+                ? targetScale
+                : Vector3.Lerp(mainPlatformCylinder.localScale, targetScale, scaleLerpSpeed * Time.deltaTime);
+        }
+
+        // 2. Keep the Infection Indicator Cylinder locked at 100% original size
+        if (hasIndicator && infectionIndicatorCylinder != null)
+        {
+            infectionIndicatorCylinder.localScale = initialIndicatorScale;
+        }
     }
 
     public void CleanseInfection(float amount)
     {
         if (IsGameEnded) return;
-        infectionPercent = Mathf.Clamp(infectionPercent - amount, 0f, 100f);
+        currentInfection = Mathf.Max(0f, currentInfection - amount);
+
+        if (ArenaUIToolkitHUD.Instance != null)
+        {
+            ArenaUIToolkitHUD.Instance.SetInfection(currentInfection, maxInfection);
+        }
     }
 
-    public void EndGame(bool victory)
+    public void TriggerGameOver()
     {
         if (IsGameEnded) return;
         IsGameEnded = true;
 
-        if (gameOverPanel != null)
-            gameOverPanel.SetActive(true);
+        int waveReached = WaveSpawner.Instance != null ? WaveSpawner.Instance.CurrentWave : 1;
+        int bestWave = Mathf.Max(waveReached, PlayerPrefs.GetInt(BestWaveKey, 1));
+        PlayerPrefs.SetInt(BestWaveKey, bestWave);
+        PlayerPrefs.Save();
 
-        if (gameOverTitleText != null)
+        if (ArenaUIToolkitHUD.Instance != null)
         {
-            gameOverTitleText.text = victory
-                ? "CELL SECURED! OMEGA ERADICATED\nPress R to Play Again"
-                : "NUCLEUS INFECTED! CELL LOST\nPress R to Retry";
+            ArenaUIToolkitHUD.Instance.ShowEndGame(waveReached, bestWave);
         }
-    }
-
-    private void UpdateHUD()
-    {
-        if (infectionText != null)
-        {
-            string status = CurrentViralWeight >= infectionThresholdWeight ? " [SPREADING!]" : " [STABLE]";
-            infectionText.text = $"INFECTION: {Mathf.RoundToInt(infectionPercent)}%{status}";
-        }
-
-        if (activeCountText != null)
-            activeCountText.text = $"VIRAL LOAD: {CurrentViralWeight} / {infectionThresholdWeight}";
     }
 }

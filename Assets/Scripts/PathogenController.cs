@@ -230,7 +230,7 @@ public class PathogenController : MonoBehaviour
         }
     }
 
-    // Called when hit by Player Bump, Tornado Slam, Bio-Mine, Membrane Pulse, or Cell Shock
+    // Called when hit by Player Bump, Bio-Mine, Membrane Pulse, or Cell Shock
     public void ReceiveSkillImpact(Vector3 sourcePosition, float knockbackForce, bool instantClearSpecials)
     {
         if (IsEliminated || Time.time - lastHitTime < 0.15f) return;
@@ -390,11 +390,6 @@ public class PathogenController : MonoBehaviour
             WhiteBloodCellController player = FindAnyObjectByType<WhiteBloodCellController>();
             if (player != null)
                 player.AddUltimateCharge(1);
-        }
-
-        if (pathogenType == PathogenType.OMG && CellInfectionDomination.Instance != null)
-        {
-            CellInfectionDomination.Instance.EndGame(true);
         }
 
         Destroy(gameObject);
