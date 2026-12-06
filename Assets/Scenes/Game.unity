@@ -396,6 +396,7 @@ GameObject:
   - component: {fileID: 493478500}
   - component: {fileID: 493478503}
   - component: {fileID: 493478502}
+  - component: {fileID: 493478504}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -430,12 +431,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fb279e7718418d4ba9762f6b6299fdf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveSpawner
-  waves:
-  - waveName: EZ
-    enemyPrefabs:
-    - {fileID: 3290728734211210207, guid: 1f81619ad17f3fd4c9d167dfb19cf680, type: 3}
-    enemyCount: 5
-    spawnInterval: 4
+  pipPrefab: {fileID: 3290728734211210207, guid: 1f81619ad17f3fd4c9d167dfb19cf680, type: 3}
+  zipPrefab: {fileID: 5547587192072736341, guid: dbce118be150e744ea05bb8f33c1a8cd, type: 3}
+  bombPrefab: {fileID: 5860310336597352169, guid: dfebba73fff6d664391cacea392783c4, type: 3}
+  glitchPrefab: {fileID: 4543802951950733368, guid: 9418fe65f1ed1294f9d2e84306c2457b, type: 3}
+  gooPodPrefab: {fileID: 1482773623529357643, guid: c8ffdc34cac14ec458850e8623db772f, type: 3}
+  mitoPrefab: {fileID: 4465858522827880504, guid: 9ec44788748ae5c4791d2c012112022e, type: 3}
+  omgBossPrefab: {fileID: 7481907099853024000, guid: 3bf5c04bd85bd144e87cd9ff60f08b88, type: 3}
+  baseEnemyCount: 6
+  enemiesAddedPerWave: 2.2
+  baseSpawnInterval: 1.25
+  intervalReductionPerWave: 0.045
+  minSpawnInterval: 0.32
+  bossWaveInterval: 5
   spawnRadius: 6
   spawnHeightY: 4
   timeBetweenWaves: 4
@@ -454,7 +462,12 @@ MonoBehaviour:
   maxInfection: 100
   currentInfection: 0
   infectionPerWeightPerSecond: 0.65
+  wavePressureBonusPerWave: 0.03
   cleansePerElimination: 8
+  mainPlatformCylinder: {fileID: 1545411752}
+  infectionIndicatorCylinder: {fileID: 0}
+  minScaleMultiplier: 0.08
+  scaleLerpSpeed: 6
 --- !u!114 &493478502
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -490,6 +503,28 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &493478504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493478498}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3393af7a30857f541a37acbe9bfacbc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillUpgradeManager
+  availableUpgradePoints: 0
+  maxBasicSkillLevel: 5
+  maxUltLevel: 3
+  engulfBaseCooldown: 7
+  engulfReductionPerUpgrade: 0.6
+  blinkBaseCooldown: 6
+  blinkReductionPerUpgrade: 0.5
+  bioTechBaseCooldown: 12
+  bioTechReductionPerUpgrade: 1
+  ultKillThresholds: 140000000f0000000a00000007000000i
 --- !u!1 &586609617
 GameObject:
   m_ObjectHideFlags: 0
@@ -1136,10 +1171,6 @@ MonoBehaviour:
   normalSpinSpeed: 1000
   normalBumpKnockback: 12
   maxArenaRadius: 8.4
-  tornadoSpinSpeed: 1200
-  hopSlamRadius: 3.5
-  hopSlamForce: 15
-  spaceCooldown: 4
   engulfDuration: 3
   engulfScaleMultiplier: 1.45
   engulfCooldown: 8
@@ -1155,7 +1186,6 @@ MonoBehaviour:
   killsRequiredForUlt: 10
   cellShockRadius: 12
   cellShockForce: 45
-  abilitiesHudText: {fileID: 0}
 --- !u!54 &1652837114
 Rigidbody:
   m_ObjectHideFlags: 0
