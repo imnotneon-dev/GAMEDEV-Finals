@@ -1234,7 +1234,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5808787506592902166, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5808787506592902166, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
       propertyPath: m_AnimatePhysics
@@ -1318,6 +1318,7 @@ MonoBehaviour:
   normalSpinSpeed: 1000
   normalBumpKnockback: 12
   maxArenaRadius: 8.4
+  respawnDelay: 3
   engulfDuration: 2.5
   engulfScaleMultiplier: 1.6
   engulfGrowthPerEat: 0.1
@@ -1341,6 +1342,7 @@ MonoBehaviour:
   ultCooldown: 30
   cellShockRadius: 14
   cellShockForce: 30
+  ultInstakillsOmgBoss: 1
 --- !u!54 &1652837114
 Rigidbody:
   m_ObjectHideFlags: 0
