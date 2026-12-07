@@ -241,7 +241,6 @@ public class PathogenController : MonoBehaviour
         }
     }
 
-    // Smoothly pulls non-stationary pathogens inward during [E] RMB Cytokine Vortex
     public void ApplyVortexPull(Vector3 vortexCenter, float pullSpeed)
     {
         if (IsEliminated || pathogenType == PathogenType.GooPod || rb.isKinematic)

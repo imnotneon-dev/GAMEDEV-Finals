@@ -74,10 +74,6 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // BACKGROUND MUSIC & VOLUME CONTROLS
-    // =========================================================
-
     public void PlayMainMenuMusic() => SwitchMusic(mainMenuMusic);
     public void PlayGameplayMusic() => SwitchMusic(gameplayMusic);
 
@@ -122,10 +118,6 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
     }
 
-    // =========================================================
-    // UI MICRO-DROPLET HOVER & CLICK SFX
-    // =========================================================
-
     public void PlayButtonHover()
     {
         if (Time.unscaledTime - lastHoverSoundTime < 0.045f)
@@ -144,10 +136,6 @@ public class AudioManager : MonoBehaviour
                 new BubbleSpec(0f, 640f, 1080f, 0.055f, 0.85f),
                 new BubbleSpec(0.022f, 960f, 1520f, 0.055f, 0.65f)));
     }
-
-    // =========================================================
-    // ORGANIC CELLULAR & MOLECULAR SKILL SFX
-    // =========================================================
 
     public void PlayGulpStart()
     {
@@ -254,10 +242,6 @@ public class AudioManager : MonoBehaviour
             CreateMembraneDeflateClip("bio_game_over", 0.65f, 0.82f));
     }
 
-    // =========================================================
-    // ORGANIC CELLULAR & FLUID DSP SYNTHESIZERS
-    // =========================================================
-
     private readonly struct BubbleSpec
     {
         public readonly float startTime;
@@ -299,7 +283,6 @@ public class AudioManager : MonoBehaviour
         sfxSource.PlayOneShot(clip, Mathf.Clamp01(sfxVolume * volumeScale));
     }
 
-    // Tactile cell-to-cell bump: crisp 45ms Minnaert bubble pop + damped jelly membrane wobble
     private AudioClip CreateJuicyCellCollisionClip(string clipName, float duration, float gain)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -313,7 +296,6 @@ public class AudioManager : MonoBehaviour
         {
             float t = i / (float)samples;
 
-            // 1. Snappy 45ms bubble-pop transient on initial membrane contact
             float pop = 0f;
             if (t < 0.40f)
             {
@@ -324,14 +306,12 @@ public class AudioManager : MonoBehaviour
                 pop = Mathf.Sin(popPhase) * popEnv * 0.90f;
             }
 
-            // 2. Elastic jelly-membrane ripple (oscillating frequency as the cell squishes & rebounds)
             float ripple = Mathf.Sin(t * Mathf.PI * 2f * 4.8f) * 26f * Mathf.Exp(-4.5f * t);
             float bodyFreq = 158f + ripple;
             wobblePhase += (bodyFreq / SampleRate) * Mathf.PI * 2f;
             float bodyEnv = Mathf.Clamp01(t * 30f) * Mathf.Exp(-6.2f * t) * (1f - t);
             float body = Mathf.Sin(wobblePhase) * bodyEnv * 0.72f;
 
-            // 3. Delicate wet surface micro-droplet shimmer
             float droplet = 0f;
             if (t >= 0.20f && t <= 0.68f)
             {
@@ -347,7 +327,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.14f);
     }
 
-    // Minnaert Bubble Resonance: exponential pitch rise + fast smooth attack + clean decay
     private AudioClip CreateBubbleClusterClip(string clipName, float totalDuration, float gain, params BubbleSpec[] bubbles)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * totalDuration));
@@ -378,7 +357,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.15f);
     }
 
-    // Used for Pop Mine Plant
     private AudioClip CreateCellBubbleBumpClip(string clipName, float duration, float gain, float baseFreq, float riseFreq)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -424,7 +402,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.14f);
     }
 
-    // Elastic cell expansion with bubbling fluid modulation ([C] Gulp Start)
     private AudioClip CreateMembraneSwellClip(string clipName, float duration, float gain)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -448,7 +425,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.20f);
     }
 
-    // Smooth ionized bio-electric arc
     private AudioClip CreateIonSnapClip(string clipName, float duration, float gain, bool isChain)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -482,7 +458,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.18f);
     }
 
-    // Glassy molecular harmonic ping
     private AudioClip CreateMolecularChimeClip(string clipName, float duration, float gain, float freqA, float freqB)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -506,7 +481,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.12f);
     }
 
-    // Osmotic suction swell -> crisp cryo-bubble pop ([E] Vortex Blast)
     private AudioClip CreateVortexPopBlastClip(string clipName, float duration, float gain)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -543,7 +517,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.18f);
     }
 
-    // Deep sub-aquatic pressure wave + shimmering molecular burst ([X] Cell Shock Ult)
     private AudioClip CreateCellShockNovaClip(string clipName, float duration, float gain)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -575,7 +548,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.20f);
     }
 
-    // Crisp liquid descent + resonant double water-droplet bloop (Fall off platform)
     private AudioClip CreateLiquidDropFallClip(string clipName, float duration, float gain)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -616,7 +588,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.14f);
     }
 
-    // Gentle membrane pressure release (Game Over)
     private AudioClip CreateMembraneDeflateClip(string clipName, float duration, float gain)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(SampleRate * duration));
@@ -638,7 +609,6 @@ public class AudioManager : MonoBehaviour
         return FinalizeClip(clipName, data, gain, lowPassAmount: 0.28f);
     }
 
-    // Low-pass smoothing + soft-clipping limiter so every buffer sounds warm and click-free
     private AudioClip FinalizeClip(string clipName, float[] data, float gain, float lowPassAmount)
     {
         float prev = 0f;

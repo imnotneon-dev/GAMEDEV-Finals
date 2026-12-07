@@ -17,11 +17,11 @@ public class VFXManager : MonoBehaviour
     [SerializeField] private GameObject bumpSparkPrefab;
 
     [Header("Skill Colors")]
-    public Color gulpColor = new Color(0.22f, 1f, 0.53f, 1f);       // [C] Bio-Lime
-    public Color zapColor = new Color(1f, 0.90f, 0.25f, 1f);        // [Q] Electric Gold
-    public Color popBlueColor = new Color(0.05f, 0.88f, 1f, 1f);    // [E] Cryo Light Blue
-    public Color cellShockColor = new Color(1f, 0.18f, 0.50f, 1f);  // [X] Hyper Crimson-Magenta
-    public Color bumpColor = new Color(0.75f, 0.98f, 1f, 1f);       // Impact Ice-Cyan
+    public Color gulpColor = new Color(0.22f, 1f, 0.53f, 1f);       
+    public Color zapColor = new Color(1f, 0.90f, 0.25f, 1f);        
+    public Color popBlueColor = new Color(0.05f, 0.88f, 1f, 1f);    
+    public Color cellShockColor = new Color(1f, 0.18f, 0.50f, 1f);  
+    public Color bumpColor = new Color(0.75f, 0.98f, 1f, 1f);    
 
     private const float FloorVfxY = 0.16f;
 
@@ -70,10 +70,6 @@ public class VFXManager : MonoBehaviour
         if (additiveParticleMat.HasProperty("_Blend"))
             additiveParticleMat.SetFloat("_Blend", 1f);
     }
-
-    // =========================================================
-    // [C] GULP — PLAYER GLOW & SWALLOW GROUND AURA
-    // =========================================================
 
     public void SetGulpGlowActive(bool active)
     {
@@ -196,10 +192,6 @@ public class VFXManager : MonoBehaviour
         chompRoutine = null;
     }
 
-    // =========================================================
-    // [Q] ZAP — BLINK WARP, CHARGED AURA & MULTI-STRAND LIGHTNING
-    // =========================================================
-
     public void PlayZapBlinkEffect(Vector3 fromPos, Vector3 toPos, float buffDuration = 2.5f)
     {
         Vector3 startGround = new Vector3(fromPos.x, FloorVfxY, fromPos.z);
@@ -263,10 +255,6 @@ public class VFXManager : MonoBehaviour
 
         zapChargeAuraRoutine = null;
     }
-
-    // =========================================================
-    // [E] POP — LIGHT BLUE BIO-MINE, VORTEX PULL & BLAST CIRCLE
-    // =========================================================
 
     public void PlayPopArmEffect(Vector3 position)
     {
@@ -336,10 +324,6 @@ public class VFXManager : MonoBehaviour
         SpawnExpandingRing(ground, 0.2f, radius * 0.72f, 0.30f, Color.white, 0.22f);
         SpawnSparkBurst(center + Vector3.up * 0.3f, Vector3.up, popBlueColor, 28, 9f);
     }
-
-    // =========================================================
-    // [X] CELL SHOCK — MULTI-LAYER HYPER-NOVA ULTIMATE WAVE
-    // =========================================================
 
     public void PlayCellShockUltEffect(Vector3 center, float arenaRadius = 18f)
     {
@@ -520,9 +504,6 @@ public class VFXManager : MonoBehaviour
         cameraShakeRoutine = null;
     }
 
-    // =========================================================
-    // BUMP IMPACT EFFECT
-    // =========================================================
 
     public void PlayBumpEffect(Vector3 contactPoint, Vector3 contactNormal, float impactSpeed = 5f)
     {
@@ -544,9 +525,6 @@ public class VFXManager : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // PROCEDURAL VFX BUILDERS (RINGS, SUCTION, LIGHTNING & SPARKS)
-    // =========================================================
 
     public void SpawnExpandingRing(Vector3 center, float startRadius, float endRadius, float duration, Color color, float lineWidth = 0.24f)
     {

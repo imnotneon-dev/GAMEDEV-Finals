@@ -67,7 +67,6 @@ public class VirusRotator : MonoBehaviour
         float dt = Time.deltaTime;
         float t = Time.time + phaseOffset;
 
-        // 1. Read planar movement speed without rolling
         Vector3 planarVel;
         if (rb != null)
         {
@@ -82,12 +81,10 @@ public class VirusRotator : MonoBehaviour
 
         float speed = planarVel.magnitude;
 
-        // 2. Meandering Y-axis current swirl (speeds up & slows down organically)
         float currentWave = 0.65f + 0.35f * Mathf.Sin(t * 1.3f);
         float yawStep = (driftSpinSpeed * currentWave + speed * velocitySwirlBoost) * spinDirection * dt;
         currentYaw = (currentYaw + yawStep) % 360f;
 
-        // 3. Subtle hydrodynamic tilt (leans gently with fluid drag instead of rolling)
         Quaternion targetTilt = Quaternion.identity;
         if (speed > 0.1f)
         {
@@ -102,7 +99,6 @@ public class VirusRotator : MonoBehaviour
         else
             transform.rotation = Quaternion.Euler(0f, currentYaw, 0f);
 
-        // 4. Soft gelatinous membrane breathing (XZ expands slightly as Y compresses)
         if (enableMembranePulse)
         {
             float wave = Mathf.Sin(t * pulseSpeed);
@@ -115,7 +111,6 @@ public class VirusRotator : MonoBehaviour
             );
         }
 
-        // 5. Micro-buoyancy float (only when rotating a child mesh so floor contact stays exact)
         if (hasChildVisual)
         {
             float bobOffset = Mathf.Sin(t * 2.1f) * 0.03f;

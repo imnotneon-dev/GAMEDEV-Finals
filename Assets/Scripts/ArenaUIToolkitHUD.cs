@@ -30,7 +30,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         public List<VisualElement> pips;
     }
 
-    // HUD Elements
     private VisualElement rootElement;
     private VisualElement infectionFill;
     private Label infectionPercent;
@@ -41,16 +40,13 @@ public class ArenaUIToolkitHUD : MonoBehaviour
     private Label atpLabel;
     private Button pauseHudButton;
 
-    // Interactive Controls for Hover/Click Audio
     private List<Button> boundButtons = new List<Button>();
     private List<Toggle> boundToggles = new List<Toggle>();
 
-    // Custom Bio-Reticle Cursor
     private VisualElement bioCursor;
     private VisualElement bioCursorRing;
     private WhiteBloodCellController cachedPlayer;
 
-    // Center Wave Announcement Banner
     private VisualElement waveBannerOverlay;
     private VisualElement waveBannerCard;
     private Label waveBannerKicker;
@@ -63,7 +59,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
     private SkillCardUI cardE;
     private SkillCardUI cardX;
 
-    // Main Menu & Animated Background Cells
     private VisualElement mainMenuOverlay;
     private Label mainBestWaveLabel;
     private Button mainStartBtn;
@@ -83,7 +78,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
     private VisualElement decoVesicle3;
     private VisualElement decoVesicle4;
 
-    // Pause, Settings, Exit & End Game Overlays
     private VisualElement pauseMenuOverlay;
     private Button pauseResumeBtn;
     private Button pauseRestartBtn;
@@ -113,7 +107,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
     private Button restartButton;
     private Button endGameMainMenuBtn;
 
-    // State
     private bool isInMainMenu;
     private bool isPaused;
     private bool isSettingsOpen;
@@ -358,7 +351,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         rootElement = doc.rootVisualElement;
         VisualElement root = rootElement;
 
-        // Bind hover & click sound effects across every button and toggle
         boundButtons = root.Query<Button>().ToList();
         for (int i = 0; i < boundButtons.Count; i++)
         {
@@ -373,11 +365,9 @@ public class ArenaUIToolkitHUD : MonoBehaviour
             boundToggles[i].RegisterCallback<ClickEvent>(OnControlClick);
         }
 
-        // Custom Bio-Reticle Cursor
         bioCursor = root.Q<VisualElement>("bio-cursor");
         bioCursorRing = root.Q<VisualElement>("bio-cursor-ring");
 
-        // Top HUD
         infectionFill = root.Q<VisualElement>("infection-fill");
         infectionPercent = root.Q<Label>("infection-percent");
         wavePanel = root.Q<VisualElement>("wave-panel");
@@ -388,17 +378,14 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         pauseHudButton = root.Q<Button>("pause-hud-btn");
         if (pauseHudButton != null) pauseHudButton.clicked += PauseGame;
 
-        // Inset top-left and top-right HUD panels away from screen edges
         ApplyHudEdgeMargins(root);
 
-        // Center Wave Banner
         waveBannerOverlay = root.Q<VisualElement>("wave-banner-overlay");
         waveBannerCard = root.Q<VisualElement>("wave-banner-card");
         waveBannerKicker = root.Q<Label>("wave-banner-kicker");
         waveBannerTitle = root.Q<Label>("wave-banner-title");
         waveBannerSub = root.Q<Label>("wave-banner-sub");
 
-        // Skill Cards: [C] GULP, [Q] ZAP, [E] POP, [X] CELL SHOCK
         cardC = BindSkillCard(root, SkillType.Engulf, "c");
         cardQ = BindSkillCard(root, SkillType.Blink, "q");
         cardE = BindSkillCard(root, SkillType.BioTech, "e");
@@ -409,7 +396,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         if (cardE.upgradeBtn != null) cardE.upgradeBtn.clicked += OnUpgradeE;
         if (cardX.upgradeBtn != null) cardX.upgradeBtn.clicked += OnUpgradeX;
 
-        // Main Menu & Decorative Cells
         mainMenuOverlay = root.Q<VisualElement>("main-menu-overlay");
         mainBestWaveLabel = root.Q<Label>("main-best-wave");
         mainStartBtn = root.Q<Button>("main-start-btn");
@@ -433,7 +419,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         if (mainSettingsBtn != null) mainSettingsBtn.clicked += OpenSettingsFromMainMenu;
         if (mainExitBtn != null) mainExitBtn.clicked += OpenExitModal;
 
-        // Pause Menu
         pauseMenuOverlay = root.Q<VisualElement>("pause-menu-overlay");
         pauseResumeBtn = root.Q<Button>("pause-resume-btn");
         pauseRestartBtn = root.Q<Button>("pause-restart-btn");
@@ -447,7 +432,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         if (pauseMainMenuBtn != null) pauseMainMenuBtn.clicked += ReturnToMainMenu;
         if (pauseExitBtn != null) pauseExitBtn.clicked += OpenExitModal;
 
-        // Settings Menu
         settingsMenuOverlay = root.Q<VisualElement>("settings-menu-overlay");
         volumeSlider = root.Q<Slider>("setting-volume-slider");
         volumeValueLabel = root.Q<Label>("setting-volume-value");
@@ -469,7 +453,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         if (fullscreenToggle != null) fullscreenToggle.RegisterValueChangedCallback(OnFullscreenChanged);
         if (settingsBackBtn != null) settingsBackBtn.clicked += CloseSettingsMenu;
 
-        // Exit Confirmation Modal
         exitModalOverlay = root.Q<VisualElement>("exit-modal-overlay");
         exitConfirmBtn = root.Q<Button>("exit-confirm-btn");
         exitCancelBtn = root.Q<Button>("exit-cancel-btn");
@@ -477,7 +460,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         if (exitConfirmBtn != null) exitConfirmBtn.clicked += ConfirmExitApplication;
         if (exitCancelBtn != null) exitCancelBtn.clicked += CloseExitModal;
 
-        // End Game
         endGameOverlay = root.Q<VisualElement>("endgame-overlay");
         endGameStats = root.Q<Label>("endgame-stats");
         restartButton = root.Q<Button>("restart-button");
@@ -602,10 +584,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
             AudioManager.Instance?.PlayButtonClick();
     }
 
-    // =========================================================
-    // SCREEN & MODAL NAVIGATION
-    // =========================================================
-
     private void StartFromMainMenu()
     {
         isInMainMenu = false;
@@ -701,10 +679,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-
-    // =========================================================
-    // CONFIGURABLE SETTINGS LOGIC
-    // =========================================================
 
     private void LoadAndApplySettings()
     {
@@ -829,10 +803,6 @@ public class ArenaUIToolkitHUD : MonoBehaviour
     {
         Screen.fullScreen = isFullscreen;
     }
-
-    // =========================================================
-    // LIVE SKILL CARDS & TELEMETRY HUD
-    // =========================================================
 
     private SkillCardUI BindSkillCard(VisualElement root, SkillType type, string suffix)
     {

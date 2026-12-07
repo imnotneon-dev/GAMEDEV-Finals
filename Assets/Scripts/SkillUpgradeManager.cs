@@ -13,12 +13,12 @@ public class SkillUpgradeManager : MonoBehaviour
     public static SkillUpgradeManager Instance { get; private set; }
 
     [Header("Upgrade Currencies")]
-    public int availableUpgradePoints = 0; // First point granted entering Wave 2 (C, Q, E only)
-    public int availableUltPoints = 0;     // Granted entering Waves 10, 20, 30
+    public int availableUpgradePoints = 0; 
+    public int availableUltPoints = 0;     
 
     [Header("Max Upgrade Levels (Level 0 = Locked, Level 1 = Unlocked Base)")]
     public int maxBasicSkillLevel = 5;
-    public int maxUltLevel = 3; // Lv0 = Locked, Lv1 = 30s, Lv2 = 27s, Lv3 = 24s, Lv4 = 20s
+    public int maxUltLevel = 3; 
 
     [Header("[C] GULP Settings")]
     public float engulfBaseCooldown = 12.0f;
@@ -50,7 +50,6 @@ public class SkillUpgradeManager : MonoBehaviour
     public float BioTechRemainingCD { get; private set; }
     public float UltRemainingCD { get; private set; }
 
-    // Level 1 = base cooldown; reductions apply from Level 2 through Level 5
     public float EngulfCooldown => Mathf.Max(2.0f, engulfBaseCooldown - Mathf.Max(0, EngulfLevel - 1) * engulfReductionPerUpgrade);
     public float BlinkCooldown => Mathf.Max(1.5f, blinkBaseCooldown - Mathf.Max(0, BlinkLevel - 1) * blinkReductionPerUpgrade);
     public float BioTechCooldown => Mathf.Max(4.0f, bioTechBaseCooldown - Mathf.Max(0, BioTechLevel - 1) * bioTechReductionPerUpgrade);

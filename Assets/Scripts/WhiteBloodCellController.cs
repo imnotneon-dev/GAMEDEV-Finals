@@ -205,7 +205,6 @@ public class WhiteBloodCellController : MonoBehaviour
         if (Time.timeScale <= 0f || isRespawning || (CellInfectionDomination.Instance != null && CellInfectionDomination.Instance.IsGameEnded))
             return;
 
-        // Recover cleanly if physics ever launches the cell out of camera bounds
         Vector3 pos = transform.position;
         if (float.IsNaN(pos.x) || float.IsNaN(pos.y) || float.IsNaN(pos.z)
             || pos.y > 6.5f || pos.y < -5.5f
@@ -234,7 +233,6 @@ public class WhiteBloodCellController : MonoBehaviour
     {
         float mult = IsEngulfActive ? Mathf.Clamp(currentEngulfMultiplier, 1f, maxScaleMultiplier) : 1f;
         float scaledRadius = baseColliderRadius * mult;
-        // Keep the bottom of the scaled sphere cleanly above floor y=0 so it never clips into FallPit
         return Mathf.Max(baseGroundY, scaledRadius + 0.08f);
     }
 
@@ -275,7 +273,6 @@ public class WhiteBloodCellController : MonoBehaviour
             currentEngulfMultiplier = Mathf.Min(currentEngulfMultiplier + engulfGrowthPerEat, maxScaleMultiplier);
             transform.localScale = CurrentTargetScale;
             ElevateForCurrentScale();
-            // Prevent PhysX depenetration from launching the player upward when scaling up
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, Mathf.Min(rb.linearVelocity.y, 0f), rb.linearVelocity.z);
         }
 
@@ -671,7 +668,6 @@ public class WhiteBloodCellController : MonoBehaviour
         float rimRadius = maxArenaRadius * scaleMult + 0.15f;
         float flatDist = new Vector2(transform.position.x, transform.position.z).magnitude;
 
-        // Only count as fallen off if the cell is actually outside the platform edge or dropped below floor y=0
         return transform.position.y < -0.15f || flatDist > rimRadius;
     }
 

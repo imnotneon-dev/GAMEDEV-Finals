@@ -58,8 +58,8 @@ public class WaveSpawner : MonoBehaviour
     public int minWavesBetweenSpecials = 3;
 
     [Header("Upgrade Pacing (Awarded Entering Wave)")]
-    public int normalSkillWaveInterval = 2; // Entering Waves 2,4,6,8, 12,14,16,18, 22,24,26,28, 32,34,36
-    public int ultSkillWaveInterval = 10;   // Entering Waves 10, 20, 30
+    public int normalSkillWaveInterval = 2; 
+    public int ultSkillWaveInterval = 10;   
 
     [Header("Arena Spawn Settings")]
     public float spawnRadius = 7.5f;
@@ -163,10 +163,8 @@ public class WaveSpawner : MonoBehaviour
         {
             CurrentWave++;
 
-            // Grant upgrades right as the new wave begins (Wave 1 = 0 skills, Wave 2 = 1st ATP, Wave 10 = Ult)
             GrantWaveEntryUpgrades(CurrentWave);
 
-            // Pause briefly on upgrade waves so player can pick a skill before enemies spawn
             if (CurrentWave > 1)
                 yield return new WaitForSeconds(timeBetweenWaves);
 
@@ -196,7 +194,6 @@ public class WaveSpawner : MonoBehaviour
                 if (CellInfectionDomination.Instance != null && CellInfectionDomination.Instance.IsGameEnded)
                     yield break;
 
-                // From Wave 10 onward, unfinished waves carry surviving pathogens into the next wave when time runs out
                 if (CurrentWave >= carryoverStartWave)
                 {
                     waveClearTimer += Time.deltaTime;
@@ -234,7 +231,6 @@ public class WaveSpawner : MonoBehaviour
         if (waveNumber < minSpecialWave) return null;
         if (waveNumber - lastSpecialWave < minWavesBetweenSpecials) return null;
 
-        // Don't override an enemy's debut wave so players meet new enemies naturally
         for (int i = 0; i < enemyRules.Count; i++)
         {
             if (enemyRules[i].startWave == waveNumber)

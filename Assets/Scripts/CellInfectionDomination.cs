@@ -10,7 +10,7 @@ public class CellInfectionDomination : MonoBehaviour
     public float maxInfection = 100f;
     public float currentInfection = 0f;
     public float infectionPerWeightPerSecond = 0.65f;
-    public float wavePressureBonusPerWave = 0.03f; // +3% infection pressure per wave
+    public float wavePressureBonusPerWave = 0.03f; 
     public float cleansePerElimination = 4.0f;
 
     [Header("Two-Cylinder Arena Setup")]
@@ -21,7 +21,7 @@ public class CellInfectionDomination : MonoBehaviour
     public Transform infectionIndicatorCylinder;
 
     [Range(0.02f, 0.5f)]
-    public float minScaleMultiplier = 0.08f; // Main platform shrinks down to 8% right before 100% infection
+    public float minScaleMultiplier = 0.08f;
     public float scaleLerpSpeed = 6f;
 
     public bool IsGameEnded { get; private set; }
@@ -54,7 +54,6 @@ public class CellInfectionDomination : MonoBehaviour
             initialIndicatorScale = infectionIndicatorCylinder.localScale;
             hasIndicator = true;
 
-            // Ensure the static indicator cylinder never blocks viruses from falling off the shrinking main platform
             Collider indicatorCol = infectionIndicatorCylinder.GetComponent<Collider>();
             if (indicatorCol != null)
                 indicatorCol.enabled = false;
@@ -105,7 +104,6 @@ public class CellInfectionDomination : MonoBehaviour
         float infectionRatio = Mathf.Clamp01(currentInfection / Mathf.Max(1f, maxInfection));
         CurrentArenaScaleMultiplier = Mathf.Lerp(1f, minScaleMultiplier, infectionRatio);
 
-        // 1. Only the playable Main Platform shrinks and expands
         if (hasMainPlatform && mainPlatformCylinder != null)
         {
             Vector3 targetScale = new Vector3(
@@ -119,7 +117,6 @@ public class CellInfectionDomination : MonoBehaviour
                 : Vector3.Lerp(mainPlatformCylinder.localScale, targetScale, scaleLerpSpeed * Time.deltaTime);
         }
 
-        // 2. Keep the Infection Indicator Cylinder locked at 100% original size
         if (hasIndicator && infectionIndicatorCylinder != null)
         {
             infectionIndicatorCylinder.localScale = initialIndicatorScale;
