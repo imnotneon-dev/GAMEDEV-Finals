@@ -178,6 +178,7 @@ GameObject:
   - component: {fileID: 7653531841935049995}
   - component: {fileID: 7287481450019043916}
   - component: {fileID: -8387324073279981508}
+  - component: {fileID: -3431697363545158538}
   m_Layer: 7
   m_Name: B.O.M.B.
   m_TagString: Enemy
@@ -246,8 +247,7 @@ MonoBehaviour:
   moveSpeed: 6
   arenaRoamRadius: 9.5
   playerKnockbackForce: 16
-  slowMultiplier: 0.5
-  slowDuration: 2.5
+  glitchTeleportsRemaining: 1
   pipPrefab: {fileID: 0}
   gooPodSpawnInterval: 9
   digestionRadius: 2.6
@@ -257,3 +257,21 @@ MonoBehaviour:
   omgBurstInterval: 7
   omgBurstCount: 3
   omgBossKnockbackMultiplier: 0.6
+--- !u!114 &-3431697363545158538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5860310336597352169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a794313291dc145448d6d5658c782b8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VirusRotator
+  baseSpinSpeed: 95
+  velocitySpinMultiplier: 28
+  enable3DTumble: 1
+  tumbleMultiplier: 35
+  randomizeOnSpawn: 1
+  visualTarget: {fileID: 0}

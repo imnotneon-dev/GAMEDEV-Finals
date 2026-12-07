@@ -18,21 +18,33 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- Right: Wave & ATP Upgrade Counter -->
-            <ui:VisualElement name="wave-panel" class="wave-panel" picking-mode="Ignore">
-                <ui:Label name="wave-subtitle" text="ENDLESS BIO-PROTOCOL" class="wave-subtitle" picking-mode="Ignore" />
-                <ui:Label name="wave-label" text="WAVE 01" class="wave-label" picking-mode="Ignore" />
-                <ui:VisualElement name="atp-badge" class="atp-badge" picking-mode="Ignore">
-                    <ui:Label name="atp-label" text="ATP UPGRADES: 0" class="atp-label" picking-mode="Ignore" />
+            <!-- Right: Wave, ATP Upgrade Counter & Quick Pause Trigger -->
+            <ui:VisualElement class="top-right-stack" picking-mode="Ignore">
+                <ui:VisualElement name="wave-panel" class="wave-panel" picking-mode="Ignore">
+                    <ui:Label name="wave-subtitle" text="ENDLESS BIO-PROTOCOL" class="wave-subtitle" picking-mode="Ignore" />
+                    <ui:Label name="wave-label" text="WAVE 01" class="wave-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="atp-badge" class="atp-badge" picking-mode="Ignore">
+                        <ui:Label name="atp-label" text="ATP UPGRADES: 0" class="atp-label" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
+                <ui:Button name="pause-hud-btn" text="II  PAUSE [ESC]" class="pause-hud-btn" />
             </ui:VisualElement>
 
+        </ui:VisualElement>
+
+        <!-- CENTER WAVE ANNOUNCEMENT BANNER (Non-blocking) -->
+        <ui:VisualElement name="wave-banner-overlay" class="wave-banner-overlay hidden" picking-mode="Ignore">
+            <ui:VisualElement name="wave-banner-card" class="wave-banner-card" picking-mode="Ignore">
+                <ui:Label name="wave-banner-kicker" text="INCOMING PATHOGEN WAVE" class="wave-banner-kicker" picking-mode="Ignore" />
+                <ui:Label name="wave-banner-title" text="WAVE 01" class="wave-banner-title" picking-mode="Ignore" />
+                <ui:Label name="wave-banner-sub" text="DEFEND THE MEMBRANE" class="wave-banner-sub" picking-mode="Ignore" />
+            </ui:VisualElement>
         </ui:VisualElement>
 
         <!-- RIGHT SIDE: Separate Valorant-Style Bio-Skill Cards -->
         <ui:VisualElement name="right-skills-column" class="right-skills-column" picking-mode="Ignore">
 
-            <!-- [C] ENGULF -->
+            <!-- [C] GULP -->
             <ui:VisualElement name="skill-card-c" class="skill-card" picking-mode="Ignore">
                 <ui:VisualElement name="fill-c" class="skill-fill skill-fill--ready" picking-mode="Ignore" />
                 <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
@@ -40,8 +52,8 @@
                         <ui:Label text="C" class="keycap-text" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement class="skill-meta" picking-mode="Ignore">
-                        <ui:Label text="ENGULF" class="skill-name" picking-mode="Ignore" />
-                        <ui:Label name="status-c" text="READY  //  7.0s" class="skill-status" picking-mode="Ignore" />
+                        <ui:Label text="GULP" class="skill-name" picking-mode="Ignore" />
+                        <ui:Label name="status-c" text="LOCKED" class="skill-status" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:Button name="upgrade-btn-c" text="+" class="upgrade-btn" />
                 </ui:VisualElement>
@@ -54,7 +66,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- [Q] BLINK+BOOST -->
+            <!-- [Q] ZAP -->
             <ui:VisualElement name="skill-card-q" class="skill-card" picking-mode="Ignore">
                 <ui:VisualElement name="fill-q" class="skill-fill skill-fill--ready" picking-mode="Ignore" />
                 <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
@@ -62,8 +74,8 @@
                         <ui:Label text="Q" class="keycap-text" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement class="skill-meta" picking-mode="Ignore">
-                        <ui:Label text="BLINK + BOOST" class="skill-name" picking-mode="Ignore" />
-                        <ui:Label name="status-q" text="READY  //  6.0s" class="skill-status" picking-mode="Ignore" />
+                        <ui:Label text="ZAP" class="skill-name" picking-mode="Ignore" />
+                        <ui:Label name="status-q" text="LOCKED" class="skill-status" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:Button name="upgrade-btn-q" text="+" class="upgrade-btn" />
                 </ui:VisualElement>
@@ -76,7 +88,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- [E] BIO-TECH -->
+            <!-- [E] POP -->
             <ui:VisualElement name="skill-card-e" class="skill-card" picking-mode="Ignore">
                 <ui:VisualElement name="fill-e" class="skill-fill skill-fill--ready" picking-mode="Ignore" />
                 <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
@@ -84,8 +96,8 @@
                         <ui:Label text="E" class="keycap-text" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement class="skill-meta" picking-mode="Ignore">
-                        <ui:Label text="BIO-TECH" class="skill-name" picking-mode="Ignore" />
-                        <ui:Label name="status-e" text="READY  //  12.0s" class="skill-status" picking-mode="Ignore" />
+                        <ui:Label text="POP" class="skill-name" picking-mode="Ignore" />
+                        <ui:Label name="status-e" text="LOCKED" class="skill-status" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:Button name="upgrade-btn-e" text="+" class="upgrade-btn" />
                 </ui:VisualElement>
@@ -98,7 +110,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
-            <!-- [X] ULT -->
+            <!-- [X] CELL SHOCK -->
             <ui:VisualElement name="skill-card-x" class="skill-card skill-card--ult" picking-mode="Ignore">
                 <ui:VisualElement name="fill-x" class="skill-fill skill-fill--ult" picking-mode="Ignore" />
                 <ui:VisualElement class="skill-card-top" picking-mode="Ignore">
@@ -106,8 +118,8 @@
                         <ui:Label text="X" class="keycap-text keycap-text--ult" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:VisualElement class="skill-meta" picking-mode="Ignore">
-                        <ui:Label text="ULTIMATE" class="skill-name skill-name--ult" picking-mode="Ignore" />
-                        <ui:Label name="status-x" text="0 / 20 KILLS" class="skill-status" picking-mode="Ignore" />
+                        <ui:Label text="CELL SHOCK" class="skill-name skill-name--ult" picking-mode="Ignore" />
+                        <ui:Label name="status-x" text="LOCKED  //  WAVE 10" class="skill-status" picking-mode="Ignore" />
                     </ui:VisualElement>
                     <ui:Button name="upgrade-btn-x" text="+" class="upgrade-btn" />
                 </ui:VisualElement>
@@ -120,14 +132,202 @@
 
         </ui:VisualElement>
 
-        <!-- END GAME OVERLAY -->
-        <ui:VisualElement name="endgame-overlay" class="endgame-overlay hidden">
+        <!-- =========================================================
+             1. MAIN MENU OVERLAY (ANIMATED CELLULAR PETRI SCENE)
+             ========================================================= -->
+        <ui:VisualElement name="main-menu-overlay" class="screen-overlay screen-overlay--menu">
+
+            <ui:VisualElement name="petri-ring-outer" class="petri-ring-outer" picking-mode="Ignore" />
+            <ui:VisualElement name="petri-ring-inner" class="petri-ring-inner" picking-mode="Ignore" />
+
+            <ui:VisualElement name="deco-vesicle-1" class="deco-vesicle deco-vesicle-1" picking-mode="Ignore" />
+            <ui:VisualElement name="deco-vesicle-2" class="deco-vesicle deco-vesicle-2" picking-mode="Ignore" />
+            <ui:VisualElement name="deco-vesicle-3" class="deco-vesicle deco-vesicle-3" picking-mode="Ignore" />
+            <ui:VisualElement name="deco-vesicle-4" class="deco-vesicle deco-vesicle-4" picking-mode="Ignore" />
+
+            <ui:VisualElement name="deco-wbc" class="deco-wbc" picking-mode="Ignore">
+                <ui:VisualElement class="deco-wbc-halo" picking-mode="Ignore" />
+                <ui:VisualElement name="deco-wbc-membrane" class="deco-wbc-membrane" picking-mode="Ignore">
+                    <ui:VisualElement class="deco-wbc-nucleus" picking-mode="Ignore" />
+                    <ui:VisualElement class="deco-wbc-organelle deco-org-1" picking-mode="Ignore" />
+                    <ui:VisualElement class="deco-wbc-organelle deco-org-2" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="deco-virus-1" class="deco-virus deco-virus-1" picking-mode="Ignore">
+                <ui:VisualElement class="virus-spike virus-spike-v" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike-h" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike-d1" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike-d2" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-capsid" picking-mode="Ignore">
+                    <ui:VisualElement class="virus-core" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="deco-virus-2" class="deco-virus deco-virus-2" picking-mode="Ignore">
+                <ui:VisualElement class="virus-spike virus-spike--amber virus-spike-v" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike--amber virus-spike-h" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-capsid virus-capsid--amber" picking-mode="Ignore">
+                    <ui:VisualElement class="virus-core virus-core--amber" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="deco-virus-3" class="deco-virus deco-virus-3" picking-mode="Ignore">
+                <ui:VisualElement class="virus-spike virus-spike--violet virus-spike-v" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike--violet virus-spike-h" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike--violet virus-spike-d1" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-capsid virus-capsid--violet" picking-mode="Ignore">
+                    <ui:VisualElement class="virus-core virus-core--violet" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="deco-virus-4" class="deco-virus deco-virus-4" picking-mode="Ignore">
+                <ui:VisualElement class="virus-spike virus-spike-v" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike-h" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike-d1" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-spike virus-spike-d2" picking-mode="Ignore" />
+                <ui:VisualElement class="virus-capsid" picking-mode="Ignore">
+                    <ui:VisualElement class="virus-core" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="menu-card menu-card--main">
+                <ui:Label text="CELLULAR DEFENSE PROTOCOL" class="menu-kicker" />
+                <ui:Label text="CELL SHOCK" class="main-title" />
+                <ui:Label name="main-best-wave" text="RECORD SURVIVED: WAVE 01" class="menu-record" />
+
+                <ui:Button name="main-start-btn" text="INITIATE SIMULATION" class="menu-btn menu-btn--primary" />
+                <ui:Button name="main-settings-btn" text="SYSTEM SETTINGS &amp; GUIDE" class="menu-btn" />
+                <ui:Button name="main-exit-btn" text="EXIT APPLICATION" class="menu-btn menu-btn--danger" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- =========================================================
+             2. PAUSE MENU OVERLAY
+             ========================================================= -->
+        <ui:VisualElement name="pause-menu-overlay" class="screen-overlay hidden">
+            <ui:VisualElement class="menu-card">
+                <ui:Label text="SIMULATION SUSPENDED" class="menu-kicker" />
+                <ui:Label text="PAUSED" class="menu-title" />
+
+                <ui:Button name="pause-resume-btn" text="RESUME PROTOCOL" class="menu-btn menu-btn--primary" />
+                <ui:Button name="pause-restart-btn" text="RESTART RUN" class="menu-btn" />
+                <ui:Button name="pause-settings-btn" text="SYSTEM SETTINGS &amp; GUIDE" class="menu-btn" />
+                <ui:Button name="pause-mainmenu-btn" text="MAIN MENU" class="menu-btn" />
+                <ui:Button name="pause-exit-btn" text="EXIT APPLICATION" class="menu-btn menu-btn--danger" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- =========================================================
+             3. SETTINGS & CONTROLS MENU OVERLAY
+             ========================================================= -->
+        <ui:VisualElement name="settings-menu-overlay" class="screen-overlay hidden">
+            <ui:VisualElement class="menu-card menu-card--settings">
+                <ui:Label text="BIO-SIMULATOR CALIBRATION" class="menu-kicker" />
+                <ui:Label text="SETTINGS &amp; GUIDE" class="menu-title menu-title--compact" />
+
+                <!-- Option 1: Master Audio Volume -->
+                <ui:VisualElement class="setting-row">
+                    <ui:VisualElement class="setting-header">
+                        <ui:Label text="MASTER VOLUME" class="setting-label" />
+                        <ui:Label name="setting-volume-value" text="100%" class="setting-value" />
+                    </ui:VisualElement>
+                    <ui:Slider name="setting-volume-slider" low-value="0" high-value="100" value="100" class="bio-slider" />
+                </ui:VisualElement>
+
+                <!-- Option 2: Background Music Volume -->
+                <ui:VisualElement class="setting-row">
+                    <ui:VisualElement class="setting-header">
+                        <ui:Label text="BACKGROUND MUSIC VOLUME" class="setting-label" />
+                        <ui:Label name="setting-music-value" text="75%" class="setting-value" />
+                    </ui:VisualElement>
+                    <ui:Slider name="setting-music-slider" low-value="0" high-value="100" value="75" class="bio-slider" />
+                </ui:VisualElement>
+
+                <!-- Option 3: Sound Effects (SFX) Volume -->
+                <ui:VisualElement class="setting-row">
+                    <ui:VisualElement class="setting-header">
+                        <ui:Label text="SOUND EFFECTS (SFX) VOLUME" class="setting-label" />
+                        <ui:Label name="setting-sfx-value" text="85%" class="setting-value" />
+                    </ui:VisualElement>
+                    <ui:Slider name="setting-sfx-slider" low-value="0" high-value="100" value="85" class="bio-slider" />
+                </ui:VisualElement>
+
+                <!-- Option 4: Microscope Camera Zoom -->
+                <ui:VisualElement class="setting-row">
+                    <ui:VisualElement class="setting-header">
+                        <ui:Label text="MICROSCOPE ZOOM (CAMERA FOV)" class="setting-label" />
+                        <ui:Label name="setting-zoom-value" text="STANDARD (60°)" class="setting-value" />
+                    </ui:VisualElement>
+                    <ui:Slider name="setting-zoom-slider" low-value="45" high-value="80" value="60" class="bio-slider" />
+                </ui:VisualElement>
+
+                <!-- Option 5: Graphics Quality Preset -->
+                <ui:VisualElement class="setting-row setting-row--inline">
+                    <ui:Label text="RENDER QUALITY TIER" class="setting-label" />
+                    <ui:Button name="setting-quality-btn" text="HIGH" class="cycle-btn" />
+                </ui:VisualElement>
+
+                <!-- Option 6: Fullscreen Mode -->
+                <ui:VisualElement class="setting-row setting-row--inline">
+                    <ui:Label text="DISPLAY MODE" class="setting-label" />
+                    <ui:Toggle name="setting-fullscreen-toggle" text="FULLSCREEN" value="true" class="bio-toggle" />
+                </ui:VisualElement>
+
+                <!-- Controls & Bio-Protocols Reference -->
+                <ui:VisualElement class="guide-box">
+                    <ui:Label text="FIELD CONTROLS &amp; BIO-PROTOCOLS" class="guide-header" />
+                    <ui:Label text="• WASD / ARROWS — Propel your cell &amp; bump viruses off the membrane rim." class="guide-line" />
+                    <ui:Label text="• [C] GULP — Swell up for 2.5s to swallow and cleanse touched viruses." class="guide-line" />
+                    <ui:Label text="• [Q] ZAP — Blink to cursor + speed surge; first hit chains lightning." class="guide-line" />
+                    <ui:Label text="• [E] POP — Arm, then LMB to plant a Bio-Mine or RMB for a Vortex Blast." class="guide-line" />
+                    <ui:Label text="• [X] CELL SHOCK — Unlocks Wave 10; full-dish shockwave vaporizes hazards." class="guide-line" />
+                </ui:VisualElement>
+
+                <ui:Button name="settings-back-btn" text="APPLY &amp; RETURN" class="menu-btn menu-btn--primary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- =========================================================
+             4. EXIT CONFIRMATION MODAL
+             ========================================================= -->
+        <ui:VisualElement name="exit-modal-overlay" class="modal-backdrop hidden">
+            <ui:VisualElement class="modal-card">
+                <ui:Label text="CONFIRMATION REQUIRED" class="modal-kicker" />
+                <ui:Label text="TERMINATE SIMULATION?" class="modal-title" />
+                <ui:Label text="Any active wave progress in the current petri dish will be lost." class="modal-body" />
+
+                <ui:VisualElement class="modal-btn-row">
+                    <ui:Button name="exit-cancel-btn" text="CANCEL" class="menu-btn modal-btn" />
+                    <ui:Button name="exit-confirm-btn" text="CONFIRM EXIT" class="menu-btn menu-btn--danger modal-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- =========================================================
+             5. END GAME OVERLAY
+             ========================================================= -->
+        <ui:VisualElement name="endgame-overlay" class="screen-overlay hidden">
             <ui:VisualElement class="endgame-card">
                 <ui:Label text="CELLULAR BREACH DETECTED" class="endgame-kicker" />
                 <ui:Label name="endgame-title" text="MEMBRANE COLLAPSED" class="endgame-title" />
                 <ui:Label name="endgame-stats" text="WAVE REACHED: 01   |   BEST: 01" class="endgame-stats" />
-                <ui:Button name="restart-button" text="REDEPLOY CELL" class="restart-button" />
+                <ui:Button name="restart-button" text="REDEPLOY CELL" class="menu-btn menu-btn--primary" />
+                <ui:Button name="endgame-mainmenu-btn" text="MAIN MENU" class="menu-btn" />
             </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- =========================================================
+             6. CUSTOM IN-GAME BIO-RETICLE CURSOR (TOP LAYER)
+             ========================================================= -->
+        <ui:VisualElement name="bio-cursor" class="bio-cursor" picking-mode="Ignore">
+            <ui:VisualElement name="bio-cursor-ring" class="bio-cursor-ring" picking-mode="Ignore">
+                <ui:VisualElement class="bio-cursor-tick bio-cursor-tick--n" picking-mode="Ignore" />
+                <ui:VisualElement class="bio-cursor-tick bio-cursor-tick--s" picking-mode="Ignore" />
+                <ui:VisualElement class="bio-cursor-tick bio-cursor-tick--e" picking-mode="Ignore" />
+                <ui:VisualElement class="bio-cursor-tick bio-cursor-tick--w" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="bio-cursor-core" picking-mode="Ignore" />
         </ui:VisualElement>
 
     </ui:VisualElement>

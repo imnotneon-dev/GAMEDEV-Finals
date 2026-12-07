@@ -119,6 +119,69 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &316563071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 316563073}
+  - component: {fileID: 316563072}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &316563072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316563071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9104c3d1ee5b284aacbd369b63bdf0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  mainMenuMusic: {fileID: 0}
+  gameplayMusic: {fileID: 0}
+  musicVolume: 0.75
+  sfxVolume: 0.85
+  buttonHoverClip: {fileID: 0}
+  buttonClickClip: {fileID: 0}
+  gulpStartClip: {fileID: 0}
+  gulpSwallowClip: {fileID: 0}
+  zapBlinkClip: {fileID: 0}
+  zapChainClip: {fileID: 0}
+  popArmClip: {fileID: 0}
+  popMinePlantClip: {fileID: 0}
+  popVortexBlastClip: {fileID: 0}
+  cellShockUltClip: {fileID: 0}
+  bumpClip: {fileID: 0}
+  pathogenFallClip: {fileID: 0}
+  waveStartClip: {fileID: 0}
+  skillUpgradeClip: {fileID: 0}
+  gameOverClip: {fileID: 0}
+--- !u!4 &316563073
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 316563071}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.62501, y: 2.64088, z: 0.06096}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,6 +319,11 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!137 &345866193 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1177629692995721887, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
+  m_PrefabInstance: {fileID: 1652837111}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,15 +506,22 @@ MonoBehaviour:
   gooPodPrefab: {fileID: 1482773623529357643, guid: c8ffdc34cac14ec458850e8623db772f, type: 3}
   mitoPrefab: {fileID: 4465858522827880504, guid: 9ec44788748ae5c4791d2c012112022e, type: 3}
   omgBossPrefab: {fileID: 7481907099853024000, guid: 3bf5c04bd85bd144e87cd9ff60f08b88, type: 3}
-  baseEnemyCount: 6
-  enemiesAddedPerWave: 2.2
   baseSpawnInterval: 1.25
   intervalReductionPerWave: 0.045
   minSpawnInterval: 0.32
-  bossWaveInterval: 5
+  specialWaveIntervalMultiplier: 0.85
+  minSpecialWave: 7
+  specialWaveChance: 0.22
+  minWavesBetweenSpecials: 3
+  normalSkillWaveInterval: 2
+  ultSkillWaveInterval: 10
   spawnRadius: 6
   spawnHeightY: 4
   timeBetweenWaves: 4
+  enemyRules: []
+  carryoverStartWave: 10
+  baseWaveTimeLimit: 20
+  extraSecondsPerFiveEnemies: 2.5
 --- !u!114 &493478501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -516,15 +591,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillUpgradeManager
   availableUpgradePoints: 0
+  availableUltPoints: 0
   maxBasicSkillLevel: 5
   maxUltLevel: 3
-  engulfBaseCooldown: 7
-  engulfReductionPerUpgrade: 0.6
-  blinkBaseCooldown: 6
-  blinkReductionPerUpgrade: 0.5
+  engulfBaseCooldown: 12
+  engulfReductionPerUpgrade: 1
+  blinkBaseCooldown: 9
+  blinkReductionPerUpgrade: 1
   bioTechBaseCooldown: 12
-  bioTechReductionPerUpgrade: 1
-  ultKillThresholds: 140000000f0000000a00000007000000i
+  bioTechReductionPerUpgrade: 1.25
+  ultCooldownLevels:
+  - 30
+  - 27
+  - 24
+  - 20
 --- !u!1 &586609617
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,6 +766,61 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1139123882
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1139123884}
+  - component: {fileID: 1139123883}
+  m_Layer: 0
+  m_Name: VFXManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1139123883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139123882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8082a8383a6daf747af8a106a07695d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VFXManager
+  playerTransform: {fileID: 5090587081248658813}
+  playerRenderer: {fileID: 345866193}
+  gulpGlowParticles: {fileID: 7011942396375980989, guid: 714502ef649764d438cbe932ccbf4735, type: 3}
+  gulpPointLight: {fileID: 0}
+  gulpKillAuraPrefab: {fileID: 0}
+  bumpSparkPrefab: {fileID: 0}
+  gulpColor: {r: 0.22, g: 1, b: 0.53, a: 1}
+  zapColor: {r: 1, g: 0.9, b: 0.25, a: 1}
+  popBlueColor: {r: 0.05, g: 0.88, b: 1, a: 1}
+  cellShockColor: {r: 1, g: 0.18, b: 0.5, a: 1}
+  bumpColor: {r: 0.75, g: 0.98, b: 1, a: 1}
+--- !u!4 &1139123884
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1139123882}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.62501, y: 2.64088, z: 0.06096}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1514475081
 GameObject:
   m_ObjectHideFlags: 0
@@ -784,7 +919,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1514475081}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 37d22744f534c884e9426495c97fc93b, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1097,6 +1232,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5808787506592902166, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5808787506592902166, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
+      propertyPath: m_AnimatePhysics
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5808787506592902166, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6006063713375205233, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -1171,21 +1318,29 @@ MonoBehaviour:
   normalSpinSpeed: 1000
   normalBumpKnockback: 12
   maxArenaRadius: 8.4
-  engulfDuration: 3
-  engulfScaleMultiplier: 1.45
-  engulfCooldown: 8
+  engulfDuration: 2.5
+  engulfScaleMultiplier: 1.6
+  engulfGrowthPerEat: 0.1
+  maxScaleMultiplier: 2.2
+  engulfCooldown: 12
   qBoostSpeed: 12
-  qBoostSpinSpeed: 1500
-  qBoostDuration: 3
+  qBoostSpinSpeed: 2000
+  qBoostDuration: 5
   qBlinkCooldown: 9
+  qChainMaxTargets: 4
+  qChainRange: 5.5
+  qChainKnockback: 17.5
   bioMinePrefab: {fileID: 8363210999486741091, guid: 9639ab1c9555c044fae219f1411c654b, type: 3}
-  mineSpawnHeightY: 0.28
-  pulseRadius: 5.5
-  pulseKnockback: 20
-  eSkillCooldown: 5
-  killsRequiredForUlt: 10
-  cellShockRadius: 12
-  cellShockForce: 45
+  mineSpawnHeightY: 0.35
+  vortexPullRadius: 5.6
+  vortexPullDuration: 0.8
+  vortexPullSpeed: 7.5
+  vortexDetonateRadius: 4.4
+  vortexDetonateForce: 20
+  eSkillCooldown: 12
+  ultCooldown: 30
+  cellShockRadius: 14
+  cellShockForce: 30
 --- !u!54 &1652837114
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1331,6 +1486,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5090587081827196812, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
   m_PrefabInstance: {fileID: 1652837111}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &5090587081248658813 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1943984681900563862, guid: 6285cf03d162d9b4d86e7376b1040cc8, type: 3}
+  m_PrefabInstance: {fileID: 1652837111}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1344,3 +1504,5 @@ SceneRoots:
   - {fileID: 2122377140}
   - {fileID: 586609621}
   - {fileID: 493478499}
+  - {fileID: 1139123884}
+  - {fileID: 316563073}

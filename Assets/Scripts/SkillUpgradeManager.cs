@@ -12,66 +12,79 @@ public class SkillUpgradeManager : MonoBehaviour
 {
     public static SkillUpgradeManager Instance { get; private set; }
 
-    [Header("Upgrade Points (ATP)")]
-    public int availableUpgradePoints = 0;
+    [Header("Upgrade Currencies")]
+    public int availableUpgradePoints = 0; // First point granted entering Wave 2 (C, Q, E only)
+    public int availableUltPoints = 0;     // Granted entering Waves 10, 20, 30
 
-    [Header("Max Upgrade Levels")]
+    [Header("Max Upgrade Levels (Level 0 = Locked, Level 1 = Unlocked Base)")]
     public int maxBasicSkillLevel = 5;
-    public int maxUltLevel = 3;
+    public int maxUltLevel = 3; // Lv0 = Locked, Lv1 = 30s, Lv2 = 27s, Lv3 = 24s, Lv4 = 20s
 
-    [Header("[C] Engulf Cooldown Balance")]
-    public float engulfBaseCooldown = 7.0f;
-    public float engulfReductionPerUpgrade = 0.6f;
+    [Header("[C] GULP Settings")]
+    public float engulfBaseCooldown = 12.0f;
+    public float engulfReductionPerUpgrade = 1.0f;
 
-    [Header("[Q] Blink+Boost Cooldown Balance")]
-    public float blinkBaseCooldown = 6.0f;
-    public float blinkReductionPerUpgrade = 0.5f;
+    [Header("[Q] ZAP Settings")]
+    public float blinkBaseCooldown = 9.0f;
+    public float blinkReductionPerUpgrade = 1.0f;
 
-    [Header("[E] Bio-Tech Cooldown Balance")]
+    [Header("[E] POP Settings")]
     public float bioTechBaseCooldown = 12.0f;
-    public float bioTechReductionPerUpgrade = 1.0f;
+    public float bioTechReductionPerUpgrade = 1.25f;
 
-    [Header("[X] Ult Kills Required (Index = Upgrade Level)")]
-    public int[] ultKillThresholds = new int[] { 20, 15, 10, 7 };
+    [Header("[X] CELL SHOCK (Ultimate) Settings")]
+    public float[] ultCooldownLevels = new float[] { 30.0f, 25.0f, 20.0f };
 
-    // Current upgrade levels
     public int EngulfLevel { get; private set; }
     public int BlinkLevel { get; private set; }
     public int BioTechLevel { get; private set; }
     public int UltLevel { get; private set; }
 
-    // Live runtime telemetry fed by WhiteBloodCellController for the HUD
+    public bool IsEngulfUnlocked => EngulfLevel > 0;
+    public bool IsBlinkUnlocked => BlinkLevel > 0;
+    public bool IsBioTechUnlocked => BioTechLevel > 0;
+    public bool IsUltUnlocked => UltLevel > 0;
+
     public float EngulfRemainingCD { get; private set; }
     public float BlinkRemainingCD { get; private set; }
     public float BioTechRemainingCD { get; private set; }
-    public int CurrentUltKills { get; private set; }
+    public float UltRemainingCD { get; private set; }
 
-    // Active balanced values
-    public float EngulfCooldown => Mathf.Max(2.0f, engulfBaseCooldown - EngulfLevel * engulfReductionPerUpgrade);
-    public float BlinkCooldown => Mathf.Max(1.5f, blinkBaseCooldown - BlinkLevel * blinkReductionPerUpgrade);
-    public float BioTechCooldown => Mathf.Max(4.0f, bioTechBaseCooldown - BioTechLevel * bioTechReductionPerUpgrade);
-    public int UltKillsRequired
+    // Level 1 = base cooldown; reductions apply from Level 2 through Level 5
+    public float EngulfCooldown => Mathf.Max(2.0f, engulfBaseCooldown - Mathf.Max(0, EngulfLevel - 1) * engulfReductionPerUpgrade);
+    public float BlinkCooldown => Mathf.Max(1.5f, blinkBaseCooldown - Mathf.Max(0, BlinkLevel - 1) * blinkReductionPerUpgrade);
+    public float BioTechCooldown => Mathf.Max(4.0f, bioTechBaseCooldown - Mathf.Max(0, BioTechLevel - 1) * bioTechReductionPerUpgrade);
+    public float UltCooldown
     {
         get
         {
-            if (ultKillThresholds == null || ultKillThresholds.Length == 0)
-                return 20;
-            int idx = Mathf.Clamp(UltLevel, 0, ultKillThresholds.Length - 1);
-            return Mathf.Max(1, ultKillThresholds[idx]);
+            if (ultCooldownLevels == null || ultCooldownLevels.Length == 0)
+                return 30.0f;
+            int idx = Mathf.Clamp(UltLevel - 1, 0, ultCooldownLevels.Length - 1);
+            return Mathf.Max(5.0f, ultCooldownLevels[idx]);
         }
     }
-
-    public bool IsUltReady => CurrentUltKills >= UltKillsRequired;
 
     private void Awake()
     {
         Instance = this;
     }
 
+    public bool IsUnlocked(SkillType skill)
+    {
+        return GetLevel(skill) > 0;
+    }
+
     public void AddUpgradePoints(int amount)
     {
-        if (amount <= 0) return;
-        availableUpgradePoints += amount;
+        if (amount > 0)
+            availableUpgradePoints += amount;
+    }
+
+    public void AddUltUpgradePoints(int amount)
+    {
+        if (amount > 0)
+            availableUltPoints += amount;
     }
 
     public int GetLevel(SkillType skill)
@@ -93,7 +106,12 @@ public class SkillUpgradeManager : MonoBehaviour
 
     public bool CanUpgrade(SkillType skill)
     {
-        return availableUpgradePoints > 0 && GetLevel(skill) < GetMaxLevel(skill);
+        if (GetLevel(skill) >= GetMaxLevel(skill))
+            return false;
+
+        return skill == SkillType.Ult
+            ? availableUltPoints > 0
+            : availableUpgradePoints > 0;
     }
 
     public bool TryUpgradeSkill(SkillType skill)
@@ -104,30 +122,34 @@ public class SkillUpgradeManager : MonoBehaviour
         {
             case SkillType.Engulf:
                 EngulfLevel++;
-                EngulfRemainingCD = Mathf.Min(EngulfRemainingCD, EngulfCooldown);
+                EngulfRemainingCD = EngulfLevel == 1 ? 0f : Mathf.Min(EngulfRemainingCD, EngulfCooldown);
+                availableUpgradePoints--;
                 break;
             case SkillType.Blink:
                 BlinkLevel++;
-                BlinkRemainingCD = Mathf.Min(BlinkRemainingCD, BlinkCooldown);
+                BlinkRemainingCD = BlinkLevel == 1 ? 0f : Mathf.Min(BlinkRemainingCD, BlinkCooldown);
+                availableUpgradePoints--;
                 break;
             case SkillType.BioTech:
                 BioTechLevel++;
-                BioTechRemainingCD = Mathf.Min(BioTechRemainingCD, BioTechCooldown);
+                BioTechRemainingCD = BioTechLevel == 1 ? 0f : Mathf.Min(BioTechRemainingCD, BioTechCooldown);
+                availableUpgradePoints--;
                 break;
             case SkillType.Ult:
                 UltLevel++;
+                UltRemainingCD = UltLevel == 1 ? 0f : Mathf.Min(UltRemainingCD, UltCooldown);
+                availableUltPoints--;
                 break;
         }
 
-        availableUpgradePoints--;
         return true;
     }
 
-    public void UpdateLiveSkillState(float engulfRemaining, float blinkRemaining, float bioTechRemaining, int ultKills)
+    public void UpdateLiveSkillState(float engulfRemaining, float blinkRemaining, float bioTechRemaining, float ultRemaining)
     {
         EngulfRemainingCD = Mathf.Max(0f, engulfRemaining);
         BlinkRemainingCD = Mathf.Max(0f, blinkRemaining);
         BioTechRemainingCD = Mathf.Max(0f, bioTechRemaining);
-        CurrentUltKills = Mathf.Max(0, ultKills);
+        UltRemainingCD = Mathf.Max(0f, ultRemaining);
     }
 }

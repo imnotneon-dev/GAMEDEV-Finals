@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 1353094109545724448}
   - component: {fileID: 2095324760302604486}
   - component: {fileID: 1183678114465931776}
+  - component: {fileID: -7570631424834701665}
   m_Layer: 7
   m_Name: Zip
   m_TagString: Enemy
@@ -214,8 +215,7 @@ MonoBehaviour:
   moveSpeed: 10
   arenaRoamRadius: 9.5
   playerKnockbackForce: 16
-  slowMultiplier: 0.5
-  slowDuration: 2.5
+  glitchTeleportsRemaining: 1
   pipPrefab: {fileID: 0}
   gooPodSpawnInterval: 9
   digestionRadius: 2.6
@@ -225,6 +225,24 @@ MonoBehaviour:
   omgBurstInterval: 7
   omgBurstCount: 3
   omgBossKnockbackMultiplier: 0.6
+--- !u!114 &-7570631424834701665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5547587192072736341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a794313291dc145448d6d5658c782b8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VirusRotator
+  baseSpinSpeed: 180
+  velocitySpinMultiplier: 45
+  enable3DTumble: 1
+  tumbleMultiplier: 35
+  randomizeOnSpawn: 1
+  visualTarget: {fileID: 0}
 --- !u!1 &6384939688884802481
 GameObject:
   m_ObjectHideFlags: 0

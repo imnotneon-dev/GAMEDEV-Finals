@@ -1,10 +1,20 @@
 /* =========================================================
-   CELLULAR MEMBRANE x VALORANT TACTICAL HUD
+   CELLULAR MEMBRANE x VALORANT TACTICAL HUD & MENUS
    ========================================================= */
 
+.hud-root, .unity-label, .unity-button {
+    -unity-font-definition: url("project://database/Assets/UI%20Toolkit/Fonts/Oxanium-Bold%20SDF.asset");
+}
+
 .hud-root {
-    flex-grow: 1;
-    padding: 26px 32px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 /* --- TOP BAR --- */
@@ -84,7 +94,11 @@
     border-top-color: rgba(255, 255, 255, 0.22);
 }
 
-/* --- TOP RIGHT: WAVE & ATP TELEMETRY --- */
+/* --- TOP RIGHT: WAVE, ATP & PAUSE BUTTON --- */
+.top-right-stack {
+    align-items: flex-end;
+}
+
 .wave-panel {
     min-width: 280px;
     align-items: flex-end;
@@ -153,19 +167,117 @@
     color: rgb(255, 234, 130);
 }
 
+.pause-hud-btn {
+    margin-top: 10px;
+    padding: 6px 14px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 1.5px;
+    color: rgb(180, 245, 238);
+    background-color: rgba(11, 19, 28, 0.88);
+    border-radius: 8px;
+    border-width: 1.5px;
+    border-color: rgba(0, 245, 212, 0.4);
+    transition-property: background-color, scale;
+    transition-duration: 0.1s;
+}
+
+.pause-hud-btn:hover {
+    background-color: rgba(0, 245, 212, 0.2);
+    scale: 1.04 1.04;
+}
+
+/* =========================================================
+   CENTER WAVE ANNOUNCEMENT POPUP
+   ========================================================= */
+
+.wave-banner-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 135px;
+    align-items: center;
+    opacity: 0;
+    scale: 0.88 0.88;
+    transition-property: opacity, scale;
+    transition-duration: 0.24s;
+}
+
+.wave-banner-overlay--visible {
+    opacity: 1;
+    scale: 1 1;
+}
+
+.wave-banner-card {
+    min-width: 480px;
+    align-items: center;
+    padding: 18px 46px;
+    background-color: rgba(9, 17, 26, 0.92);
+    border-top-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 7px;
+    border-right-width: 7px;
+    border-color: rgb(0, 245, 212);
+}
+
+.wave-banner-card--special {
+    background-color: rgba(28, 11, 20, 0.94);
+    border-color: rgb(255, 59, 107);
+}
+
+.wave-banner-kicker {
+    font-size: 15px;
+    color: rgb(124, 255, 203);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 3px;
+    margin-bottom: 2px;
+}
+
+.wave-banner-kicker--special {
+    color: rgb(255, 230, 109);
+}
+
+.wave-banner-title {
+    font-size: 56px;
+    color: rgb(245, 255, 252);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 4px;
+    margin: 0;
+    padding: 0;
+}
+
+.wave-banner-sub {
+    font-size: 16px;
+    color: rgb(0, 245, 212);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 2.5px;
+    margin-top: 2px;
+}
+
+.wave-banner-sub--special {
+    color: rgb(255, 110, 148);
+}
+
 /* --- RIGHT SIDE VERTICAL SKILL COLUMN --- */
 .right-skills-column {
     position: absolute;
     right: 32px;
-    top: 220px;
-    bottom: 60px;
+    top: 235px;
+    bottom: 50px;
     justify-content: center;
     align-items: flex-end;
 }
 
-/* --- INDIVIDUAL SKILL CARD (BIO-MEMBRANE x VALORANT) --- */
 .skill-card {
-    width: 320px;
+    width: 325px;
     margin-bottom: 16px;
     padding: 14px 16px;
     background-color: rgba(11, 19, 28, 0.9);
@@ -200,7 +312,6 @@
     border-right-color: rgb(124, 255, 203);
 }
 
-/* Subtle horizontal charge/cooldown bar inside each card */
 .skill-fill {
     position: absolute;
     left: 0;
@@ -249,6 +360,7 @@
     font-size: 22px;
     color: rgb(240, 255, 252);
     -unity-font-style: bold;
+    -unity-text-align: middle-center;
     margin: 0;
     padding: 0;
 }
@@ -262,10 +374,10 @@
 }
 
 .skill-name {
-    font-size: 19px;
+    font-size: 18px;
     color: rgb(235, 255, 252);
     -unity-font-style: bold;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     margin: 0;
     padding: 0;
 }
@@ -275,7 +387,7 @@
 }
 
 .skill-status {
-    font-size: 15px;
+    font-size: 14px;
     color: rgb(124, 255, 203);
     -unity-font-style: bold;
     margin-top: 2px;
@@ -287,7 +399,6 @@
     color: rgb(175, 198, 210);
 }
 
-/* --- INLINE + UPGRADE BUTTON --- */
 .upgrade-btn {
     width: 42px;
     height: 42px;
@@ -328,7 +439,6 @@
     font-size: 12px;
 }
 
-/* --- VALORANT-STYLE UPGRADE PIPS --- */
 .pip-row {
     flex-direction: row;
     margin-top: 10px;
@@ -358,25 +468,586 @@
     border-color: rgb(255, 210, 222);
 }
 
-/* --- END GAME OVERLAY --- */
-.endgame-overlay {
+/* =========================================================
+   MAIN MENU MICROSCOPIC PETRI ART
+   ========================================================= */
+
+.screen-overlay {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
     bottom: 0;
-    background-color: rgba(7, 12, 19, 0.9);
+    background-color: rgba(7, 13, 21, 0.9);
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.screen-overlay--menu {
+    background-color: rgba(6, 14, 22, 0.94);
+}
+
+.petri-ring-outer {
+    position: absolute;
+    width: 1060px;
+    height: 1060px;
+    border-radius: 530px;
+    border-width: 2px;
+    border-color: rgba(0, 245, 212, 0.14);
+}
+
+.petri-ring-inner {
+    position: absolute;
+    width: 790px;
+    height: 790px;
+    border-radius: 395px;
+    border-width: 2px;
+    border-color: rgba(255, 59, 107, 0.16);
+}
+
+/* Drifting Micro-Vesicles */
+.deco-vesicle {
+    position: absolute;
+    border-radius: 20px;
+    background-color: rgba(0, 245, 212, 0.16);
+    border-width: 1.5px;
+    border-color: rgba(0, 245, 212, 0.45);
+}
+
+.deco-vesicle-1 {
+    left: 20%;
+    top: 22%;
+    width: 26px;
+    height: 26px;
+}
+
+.deco-vesicle-2 {
+    right: 22%;
+    top: 16%;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(255, 59, 107, 0.55);
+    background-color: rgba(255, 59, 107, 0.18);
+}
+
+.deco-vesicle-3 {
+    left: 16%;
+    bottom: 24%;
+    width: 22px;
+    height: 22px;
+}
+
+.deco-vesicle-4 {
+    right: 18%;
+    bottom: 28%;
+    width: 30px;
+    height: 30px;
+    border-color: rgba(255, 230, 109, 0.5);
+    background-color: rgba(255, 230, 109, 0.15);
+}
+
+/* White Blood Cell Emblem (Left of Main Menu) */
+.deco-wbc {
+    position: absolute;
+    left: 9%;
+    top: 34%;
+    width: 260px;
+    height: 260px;
+    align-items: center;
+    justify-content: center;
+}
+
+.deco-wbc-halo {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 125px;
+    background-color: rgba(0, 245, 212, 0.06);
+    border-width: 2px;
+    border-color: rgba(0, 245, 212, 0.25);
+}
+
+.deco-wbc-membrane {
+    width: 190px;
+    height: 190px;
+    border-radius: 95px;
+    background-color: rgba(18, 46, 56, 0.85);
+    border-width: 5px;
+    border-color: rgb(0, 245, 212);
     justify-content: center;
     align-items: center;
 }
+
+.deco-wbc-nucleus {
+    width: 82px;
+    height: 68px;
+    border-top-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    border-top-right-radius: 26px;
+    border-bottom-left-radius: 26px;
+    background-color: rgba(0, 245, 212, 0.28);
+    border-width: 3px;
+    border-color: rgb(140, 255, 238);
+}
+
+.deco-wbc-organelle {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background-color: rgba(124, 255, 203, 0.45);
+    border-width: 2px;
+    border-color: rgb(124, 255, 203);
+}
+
+.deco-org-1 {
+    left: 28px;
+    top: 34px;
+}
+
+.deco-org-2 {
+    right: 30px;
+    bottom: 32px;
+    width: 16px;
+    height: 16px;
+}
+
+.deco-tag {
+    position: absolute;
+    bottom: -26px;
+    font-size: 12px;
+    color: rgba(0, 245, 212, 0.8);
+    -unity-text-align: middle-center;
+    letter-spacing: 2px;
+}
+
+/* Decorative Viruses (Orbiting & Spinning) */
+.deco-virus {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    justify-content: center;
+    align-items: center;
+}
+
+.deco-virus-1 {
+    right: 9%;
+    top: 22%;
+    width: 168px;
+    height: 168px;
+}
+
+.deco-virus-2 {
+    right: 14%;
+    bottom: 16%;
+    width: 112px;
+    height: 112px;
+}
+
+.deco-virus-3 {
+    left: 16%;
+    bottom: 14%;
+    width: 124px;
+    height: 124px;
+}
+
+.deco-virus-4 {
+    left: 13%;
+    top: 14%;
+    width: 96px;
+    height: 96px;
+}
+
+.virus-spike {
+    position: absolute;
+    background-color: rgba(255, 59, 107, 0.72);
+    border-radius: 4px;
+}
+
+.virus-spike--amber {
+    background-color: rgba(255, 196, 70, 0.72);
+}
+
+.virus-spike--violet {
+    background-color: rgba(168, 95, 255, 0.72);
+}
+
+.virus-spike-v {
+    width: 8px;
+    height: 100%;
+}
+
+.virus-spike-h {
+    width: 100%;
+    height: 8px;
+}
+
+.virus-spike-d1 {
+    width: 8px;
+    height: 92%;
+    rotate: 45deg;
+}
+
+.virus-spike-d2 {
+    width: 8px;
+    height: 92%;
+    rotate: -45deg;
+}
+
+.virus-capsid {
+    width: 68%;
+    height: 68%;
+    border-radius: 60px;
+    background-color: rgba(48, 14, 28, 0.95);
+    border-width: 4px;
+    border-color: rgb(255, 59, 107);
+    justify-content: center;
+    align-items: center;
+}
+
+.virus-capsid--amber {
+    border-color: rgb(255, 196, 70);
+    background-color: rgba(46, 32, 12, 0.95);
+}
+
+.virus-capsid--violet {
+    border-color: rgb(168, 95, 255);
+    background-color: rgba(30, 16, 52, 0.95);
+}
+
+.virus-core {
+    width: 44%;
+    height: 44%;
+    border-radius: 30px;
+    background-color: rgba(255, 59, 107, 0.45);
+    border-width: 2px;
+    border-color: rgb(255, 150, 175);
+}
+
+.virus-core--amber {
+    background-color: rgba(255, 196, 70, 0.45);
+    border-color: rgb(255, 232, 160);
+}
+
+.virus-core--violet {
+    background-color: rgba(168, 95, 255, 0.45);
+    border-color: rgb(215, 180, 255);
+}
+
+/* =========================================================
+   SHARED OVERLAYS & CENTERED TACTICAL MENU CARDS
+   ========================================================= */
 
 .hidden {
     display: none;
 }
 
-.endgame-card {
+.menu-card {
+    width: 580px;
     align-items: center;
-    padding: 40px 64px;
+    padding: 36px 42px 36px 36px; /* Balances 8px left border vs 2px right border */
+    background-color: rgba(12, 21, 32, 0.97);
+    border-top-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-width: 2px;
+    border-color: rgba(0, 245, 212, 0.55);
+    border-left-width: 8px;
+    border-left-color: rgb(0, 245, 212);
+}
+
+.menu-card--main {
+    width: 700px;
+    padding: 46px 50px 46px 44px; /* 52px total inset on both left and right */
+}
+
+.menu-kicker {
+    width: 100%;
+    font-size: 14px;
+    color: rgb(124, 255, 203);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 3px;
+    margin: 0 0 6px 0;
+    padding: 0 0 0 3px;
+}
+
+.main-title {
+    width: 100%;
+    font-size: 68px;
+    color: rgb(242, 255, 252);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 4px;
+    margin: 0 0 6px 0;
+    padding: 0 0 0 4px; /* Offsets trailing letter-spacing after 'K' */
+}
+
+.menu-title {
+    width: 100%;
+    font-size: 44px;
+    color: rgb(242, 255, 252);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 3px;
+    margin: 0 0 24px 0;
+    padding: 0 0 0 3px;
+}
+
+.menu-title--compact {
+    font-size: 38px;
+    margin-bottom: 16px;
+}
+
+.menu-record {
+    width: 100%;
+    font-size: 18px;
+    color: rgb(255, 230, 109);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 2px;
+    margin: 0 0 30px 0;
+    padding: 0 0 0 2px;
+}
+
+/* --- MENU BUTTONS --- */
+.menu-btn {
+    width: 360px;
+    height: 54px;
+    margin-bottom: 14px;
+    padding: 0 16px;
+    font-size: 18px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 2px;
+    color: rgb(225, 252, 248);
+    background-color: rgba(22, 38, 54, 0.95);
+    border-top-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+    border-top-right-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-width: 2px;
+    border-color: rgba(0, 245, 212, 0.45);
+    transition-property: background-color, scale, border-color;
+    transition-duration: 0.12s;
+}
+
+.menu-btn:hover {
+    background-color: rgba(0, 245, 212, 0.22);
+    border-color: rgb(0, 245, 212);
+    scale: 1.03 1.03;
+}
+
+.menu-btn:active {
+    scale: 0.97 0.97;
+}
+
+.menu-btn--primary {
+    background-color: rgb(0, 245, 212);
+    color: rgb(10, 18, 26);
+    border-color: rgb(180, 255, 245);
+}
+
+.menu-btn--primary:hover {
+    background-color: rgb(124, 255, 203);
+    border-color: rgb(255, 255, 255);
+}
+
+.menu-btn--danger {
+    background-color: rgba(255, 59, 107, 0.18);
+    border-color: rgba(255, 59, 107, 0.65);
+    color: rgb(255, 175, 195);
+}
+
+.menu-btn--danger:hover {
+    background-color: rgb(255, 59, 107);
+    color: rgb(255, 255, 255);
+    border-color: rgb(255, 180, 200);
+}
+
+/* --- SETTINGS CONTROLS & GUIDE --- */
+.setting-row {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 16px;
+    background-color: rgba(18, 30, 44, 0.85);
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: rgba(0, 245, 212, 0.25);
+}
+
+.setting-row--inline {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting-header {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.setting-label {
+    font-size: 15px;
+    color: rgb(220, 248, 244);
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+}
+
+.setting-value {
+    font-size: 15px;
+    color: rgb(0, 245, 212);
+    -unity-font-style: bold;
+}
+
+.bio-slider {
+    height: 22px;
+}
+
+.bio-slider .unity-base-slider__tracker {
+    height: 8px;
+    background-color: rgba(10, 18, 26, 0.95);
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: rgba(0, 245, 212, 0.45);
+}
+
+.bio-slider .unity-base-slider__dragger {
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    background-color: rgb(0, 245, 212);
+    border-radius: 9px;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+}
+
+.cycle-btn {
+    min-width: 150px;
+    height: 36px;
+    font-size: 15px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 1.5px;
+    color: rgb(10, 18, 26);
+    background-color: rgb(255, 230, 109);
+    border-radius: 8px;
+    border-width: 0;
+}
+
+.cycle-btn:hover {
+    background-color: rgb(255, 244, 165);
+}
+
+.bio-toggle {
+    font-size: 15px;
+    color: rgb(0, 245, 212);
+    -unity-font-style: bold;
+}
+
+.guide-box {
+    width: 100%;
+    margin-top: 4px;
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    background-color: rgba(0, 245, 212, 0.07);
+    border-radius: 10px;
+    border-width: 1.5px;
+    border-color: rgba(0, 245, 212, 0.32);
+}
+
+.guide-header {
+    font-size: 14px;
+    color: rgb(255, 230, 109);
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.guide-line {
+    font-size: 13px;
+    color: rgba(215, 248, 244, 0.92);
+    white-space: normal;
+    margin-bottom: 3px;
+}
+
+/* --- EXIT CONFIRMATION MODAL --- */
+.modal-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(4, 8, 14, 0.86);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-card {
+    width: 560px;
+    align-items: center;
+    padding: 34px 40px 34px 34px; /* Compensates 8px left border vs 2px right border */
+    background-color: rgba(15, 22, 34, 0.98);
+    border-top-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    border-top-right-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-width: 2px;
+    border-color: rgb(255, 59, 107);
+    border-left-width: 8px;
+}
+
+.modal-kicker {
+    width: 100%;
+    font-size: 13px;
+    color: rgb(255, 110, 145);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+}
+
+.modal-title {
+    width: 100%;
+    font-size: 30px;
+    color: rgb(245, 255, 252);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.modal-body {
+    width: 100%;
+    font-size: 16px;
+    color: rgba(190, 215, 228, 0.9);
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-bottom: 26px;
+}
+
+.modal-btn-row {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-btn {
+    width: 200px;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 0;
+}
+
+/* --- END GAME OVERLAY --- */
+.endgame-card {
+    min-width: 620px;
+    align-items: center;
+    padding: 40px 58px 40px 52px;
     background-color: rgba(13, 22, 33, 0.96);
     border-top-left-radius: 24px;
     border-bottom-right-radius: 24px;
@@ -389,50 +1060,118 @@
 }
 
 .endgame-kicker {
+    width: 100%;
     font-size: 16px;
     color: rgb(255, 120, 152);
     -unity-font-style: bold;
+    -unity-text-align: middle-center;
     letter-spacing: 3px;
     margin-bottom: 8px;
 }
 
 .endgame-title {
-    font-size: 56px;
+    width: 100%;
+    font-size: 54px;
     color: rgb(245, 255, 252);
     -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 2px;
     margin-bottom: 12px;
 }
 
 .endgame-stats {
+    width: 100%;
     font-size: 22px;
     color: rgb(0, 245, 212);
     -unity-font-style: bold;
-    letter-spacing: 1px;
-    margin-bottom: 32px;
+    -unity-text-align: middle-center;
+    letter-spacing: 1.5px;
+    margin-bottom: 28px;
 }
 
-.restart-button {
-    width: 280px;
-    height: 62px;
-    font-size: 22px;
-    -unity-font-style: bold;
-    letter-spacing: 2px;
+/* =========================================================
+   CUSTOM BIO-RETICLE CURSOR
+   ========================================================= */
+
+.bio-cursor {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    margin-left: -20px;
+    margin-top: -20px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    visibility: visible;
+}
+
+.bio-cursor-ring {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    border-width: 2.5px;
+    border-color: rgb(0, 245, 212);
+    background-color: rgba(0, 245, 212, 0.14);
+    justify-content: center;
+    align-items: center;
+}
+
+.bio-cursor-core {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background-color: rgb(255, 255, 255);
+    border-width: 1.5px;
+    border-color: rgb(0, 245, 212);
+}
+
+.bio-cursor-tick {
+    position: absolute;
     background-color: rgb(0, 245, 212);
-    color: rgb(10, 18, 26);
-    border-top-left-radius: 14px;
-    border-bottom-right-radius: 14px;
-    border-top-right-radius: 4px;
-    border-bottom-left-radius: 4px;
-    border-width: 0;
-    transition-property: background-color, scale;
-    transition-duration: 0.12s;
 }
 
-.restart-button:hover {
-    background-color: rgb(124, 255, 203);
-    scale: 1.04 1.04;
+.bio-cursor-tick--n {
+    width: 2.5px;
+    height: 7px;
+    top: -5px;
 }
 
-.restart-button:active {
-    scale: 0.97 0.97;
+.bio-cursor-tick--s {
+    width: 2.5px;
+    height: 7px;
+    bottom: -5px;
+}
+
+.bio-cursor-tick--e {
+    width: 7px;
+    height: 2.5px;
+    right: -5px;
+}
+
+.bio-cursor-tick--w {
+    width: 7px;
+    height: 2.5px;
+    left: -5px;
+}
+
+/* [E] POP Armed State — Expands into a Cryo-Blue Targeting Circle */
+.bio-cursor--aim-e .bio-cursor-ring {
+    width: 54px;
+    height: 54px;
+    border-radius: 27px;
+    border-width: 3px;
+    border-color: rgb(14, 224, 255);
+    background-color: rgba(14, 224, 255, 0.20);
+}
+
+.bio-cursor--aim-e .bio-cursor-core {
+    background-color: rgb(14, 224, 255);
+    border-color: rgb(255, 255, 255);
+}
+
+.bio-cursor--aim-e .bio-cursor-tick {
+    background-color: rgb(14, 224, 255);
 }

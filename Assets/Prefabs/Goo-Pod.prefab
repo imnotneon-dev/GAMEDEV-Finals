@@ -161,13 +161,13 @@ MonoBehaviour:
   moveSpeed: 0
   arenaRoamRadius: 9.5
   playerKnockbackForce: 16
-  slowMultiplier: 0.5
-  slowDuration: 2.5
+  glitchTeleportsRemaining: 1
   pipPrefab: {fileID: 3290728734211210207, guid: 1f81619ad17f3fd4c9d167dfb19cf680, type: 3}
   gooPodSpawnInterval: 2
   digestionRadius: 2.6
   digestionTimeRequired: 2.5
   splitsRemaining: 0
-  shieldHits: 0
-  shieldRingVisual: {fileID: 0}
-  shieldPlates: []
+  omgRandomVirusPrefabs: []
+  omgBurstInterval: 7
+  omgBurstCount: 3
+  omgBossKnockbackMultiplier: 0.85

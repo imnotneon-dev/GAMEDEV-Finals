@@ -37,10 +37,10 @@ public class PathogenController : MonoBehaviour
     public float digestionTimeRequired = 2.5f;
 
     [Header("M.I.T.O. (Splitter 1 -> 3 -> 9)")]
-    public int splitsRemaining = 0; // Set to 2 on M.I.T.O. prefab, 0 on others
+    public int splitsRemaining = 0;
 
     [Header("O.M.G. Boss (Timed Viral Eruption)")]
-    public GameObject[] omgRandomVirusPrefabs; // Drag Pip, Zip, BOMB, GLITCH, MITO, etc. here
+    public GameObject[] omgRandomVirusPrefabs;
     public float omgBurstInterval = 7.0f;
     public int omgBurstCount = 3;
     public float omgBossKnockbackMultiplier = 0.85f;
@@ -74,7 +74,7 @@ public class PathogenController : MonoBehaviour
 
         if (pathogenType == PathogenType.GooPod)
         {
-            rb.isKinematic = true; // Anchored stationary on the membrane
+            rb.isKinematic = true;
         }
         else
         {
@@ -100,18 +100,21 @@ public class PathogenController : MonoBehaviour
     {
         if (IsEliminated || pathogenType == PathogenType.GooPod) return;
 
-        // Pause AI steering briefly after taking a hit so knockback impulses carry cleanly
         if (knockbackStunTimer > 0f)
         {
             knockbackStunTimer -= Time.fixedDeltaTime;
             return;
         }
 
+        float scaleMult = CellInfectionDomination.Instance != null
+            ? CellInfectionDomination.Instance.CurrentArenaScaleMultiplier
+            : 1f;
+        float activeRoamRadius = arenaRoamRadius * scaleMult;
+
         roamTimer -= Time.fixedDeltaTime;
         Vector3 flatPos = new Vector3(transform.position.x, 0f, transform.position.z);
 
-        // Keep normal roaming inside the dish without blocking player knockback
-        if (flatPos.magnitude > arenaRoamRadius)
+        if (flatPos.magnitude > activeRoamRadius)
         {
             roamTarget = Vector3.zero;
             roamTimer = 1.5f;
@@ -136,7 +139,10 @@ public class PathogenController : MonoBehaviour
 
     private void PickNewRoamTarget()
     {
-        Vector2 randomCircle = Random.insideUnitCircle * arenaRoamRadius;
+        float scaleMult = CellInfectionDomination.Instance != null
+            ? CellInfectionDomination.Instance.CurrentArenaScaleMultiplier
+            : 1f;
+        Vector2 randomCircle = Random.insideUnitCircle * (arenaRoamRadius * scaleMult);
         roamTarget = new Vector3(randomCircle.x, 0f, randomCircle.y);
         roamTimer = Random.Range(2.0f, 3.5f);
     }
@@ -149,9 +155,12 @@ public class PathogenController : MonoBehaviour
             gooPodSpawnTimer = 0f;
             if (pipPrefab != null)
             {
+                float scaleMult = CellInfectionDomination.Instance != null
+                    ? CellInfectionDomination.Instance.CurrentArenaScaleMultiplier
+                    : 1f;
                 Vector2 offset = Random.insideUnitCircle.normalized * 1.3f;
                 Vector3 spawnPos = transform.position + new Vector3(offset.x, 0f, offset.y);
-                spawnPos = Vector3.ClampMagnitude(new Vector3(spawnPos.x, 0f, spawnPos.z), arenaRoamRadius);
+                spawnPos = Vector3.ClampMagnitude(new Vector3(spawnPos.x, 0f, spawnPos.z), arenaRoamRadius * scaleMult);
                 spawnPos.y = Mathf.Max(transform.position.y, 1.0f);
                 Instantiate(pipPrefab, spawnPos, Quaternion.identity);
             }
@@ -183,7 +192,6 @@ public class PathogenController : MonoBehaviour
     {
         omgBurstTimer += Time.deltaTime;
 
-        // Swell slightly during the last 0.8s before erupting as a visual warning
         float timeRemaining = omgBurstInterval - omgBurstTimer;
         if (timeRemaining <= 0.8f && timeRemaining > 0f)
         {
@@ -207,6 +215,9 @@ public class PathogenController : MonoBehaviour
     {
         if (omgRandomVirusPrefabs == null || omgRandomVirusPrefabs.Length == 0) return;
 
+        float scaleMult = CellInfectionDomination.Instance != null
+            ? CellInfectionDomination.Instance.CurrentArenaScaleMultiplier
+            : 1f;
         float baseAngle = Random.Range(0f, 360f);
 
         for (int i = 0; i < omgBurstCount; i++)
@@ -218,7 +229,7 @@ public class PathogenController : MonoBehaviour
             Vector3 outwardDir = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle));
 
             Vector3 rawPos = transform.position + outwardDir * 1.1f;
-            Vector2 clampedFlat = Vector2.ClampMagnitude(new Vector2(rawPos.x, rawPos.z), arenaRoamRadius);
+            Vector2 clampedFlat = Vector2.ClampMagnitude(new Vector2(rawPos.x, rawPos.z), arenaRoamRadius * scaleMult);
             Vector3 spawnPos = new Vector3(clampedFlat.x, Mathf.Max(transform.position.y, 1.1f), clampedFlat.y);
 
             GameObject spawned = Instantiate(chosenPrefab, spawnPos, Quaternion.identity);
@@ -230,13 +241,29 @@ public class PathogenController : MonoBehaviour
         }
     }
 
-    // Called when hit by Player Bump, Bio-Mine, Membrane Pulse, or Cell Shock
+    // Smoothly pulls non-stationary pathogens inward during [E] RMB Cytokine Vortex
+    public void ApplyVortexPull(Vector3 vortexCenter, float pullSpeed)
+    {
+        if (IsEliminated || pathogenType == PathogenType.GooPod || rb.isKinematic)
+            return;
+
+        knockbackStunTimer = 0.15f;
+        Vector3 toCenter = vortexCenter - transform.position;
+        toCenter.y = 0f;
+
+        if (toCenter.magnitude > 1.25f)
+        {
+            float bossScale = pathogenType == PathogenType.OMG ? 0.55f : 1f;
+            Vector3 pullVel = toCenter.normalized * (pullSpeed * bossScale);
+            rb.linearVelocity = new Vector3(pullVel.x, rb.linearVelocity.y, pullVel.z);
+        }
+    }
+
     public void ReceiveSkillImpact(Vector3 sourcePosition, float knockbackForce, bool instantClearSpecials)
     {
         if (IsEliminated || Time.time - lastHitTime < 0.15f) return;
         lastHitTime = Time.time;
 
-        // G.L.I.T.C.H.: blinks to a safe spot inside the arena on its first normal hit
         if (pathogenType == PathogenType.GLITCH && glitchTeleportsRemaining > 0 && !instantClearSpecials)
         {
             glitchTeleportsRemaining--;
@@ -244,7 +271,6 @@ public class PathogenController : MonoBehaviour
             return;
         }
 
-        // Goo-Pod: only destroyed by skills like Bio-Mine, Engulf, or Cell Shock
         if (pathogenType == PathogenType.GooPod)
         {
             if (instantClearSpecials)
@@ -252,7 +278,6 @@ public class PathogenController : MonoBehaviour
             return;
         }
 
-        // M.I.T.O.: 1 -> 3 -> 9 on normal hits; vaporized cleanly by Bio-Mine/Cell Shock
         if (pathogenType == PathogenType.MITO && splitsRemaining > 0)
         {
             if (instantClearSpecials)
@@ -273,7 +298,6 @@ public class PathogenController : MonoBehaviour
             ? knockbackForce * omgBossKnockbackMultiplier
             : knockbackForce;
 
-        // Clear opposing momentum and stun AI steering briefly so knockback launches cleanly
         knockbackStunTimer = 0.5f;
         rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0f);
         rb.AddForce(pushDir * finalForce, ForceMode.Impulse);
@@ -281,14 +305,16 @@ public class PathogenController : MonoBehaviour
 
     private void TeleportInsideArena()
     {
-        float safeRadius = Mathf.Min(arenaRoamRadius * 0.85f, 6.2f);
+        float scaleMult = CellInfectionDomination.Instance != null
+            ? CellInfectionDomination.Instance.CurrentArenaScaleMultiplier
+            : 1f;
+        float safeRadius = Mathf.Min(arenaRoamRadius * scaleMult * 0.85f, 6.2f * scaleMult);
         Vector2 randomCircle = Random.insideUnitCircle * safeRadius;
         Vector3 candidate = new Vector3(randomCircle.x, Mathf.Max(transform.position.y, 0.8f), randomCircle.y);
 
-        // Ensure it visibly jumps away rather than blinking onto the exact same spot
         Vector3 currentFlat = new Vector3(transform.position.x, 0f, transform.position.z);
         Vector3 candidateFlat = new Vector3(candidate.x, 0f, candidate.z);
-        if (Vector3.Distance(currentFlat, candidateFlat) < 2.2f)
+        if (Vector3.Distance(currentFlat, candidateFlat) < 2.2f * scaleMult)
         {
             candidate = new Vector3(-transform.position.x * 0.75f, candidate.y, -transform.position.z * 0.75f);
         }
@@ -299,12 +325,10 @@ public class PathogenController : MonoBehaviour
         PickNewRoamTarget();
     }
 
-    // Called when touched while Player has 'C' (Engulf) active
     public void OnEngulfedByPlayer(Vector3 playerPos)
     {
         if (IsEliminated) return;
 
-        // O.M.G. Boss is too massive to swallow whole—Engulf launches it backward instead
         if (pathogenType == PathogenType.OMG)
         {
             ReceiveSkillImpact(playerPos, 26f, instantClearSpecials: false);
@@ -358,7 +382,6 @@ public class PathogenController : MonoBehaviour
         WhiteBloodCellController player = collision.gameObject.GetComponent<WhiteBloodCellController>();
         if (player == null || player.IsEngulfActive) return;
 
-        // B.O.M.B. knocks the White Blood Cell back on contact
         if (pathogenType == PathogenType.BOMB)
         {
             Vector3 knockDir = (collision.transform.position - transform.position);
